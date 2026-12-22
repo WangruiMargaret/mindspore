@@ -264,10 +264,6 @@ def real(self):
     return _real(self)
 
 @register_to_tensor
-def to_sparse(self):
-    return self
-
-@register_to_tensor
 @property
 def volatile(self):
     warnings.warn("volatile was removed(Variable.volatile is always False)", UserWarning)
@@ -428,10 +424,6 @@ def type_(self, dtype=None):
 def shape(self):
     return Size(self._shape, False)
 
-@register_to_tensor
-def to_dense(self):
-    return self
-
 
 @register_to_tensor
 def numel(self):
@@ -573,20 +565,6 @@ def detach(self):
 @register_to_tensor
 def detach_(self):
     return mindspore.ops.auto_generate.inplace_stop_gradient(self)
-
-@register_to_tensor
-def values(self):
-    warnings.warn(
-        "MindSpore's values() and _values() is not supported now. "
-        "This func will return the tensor itself directly!")
-    return self
-
-@register_to_tensor
-def _values(self):
-    warnings.warn(
-        "MindSpore's values() and _values() is not supported now. "
-        "This func will return the tensor itself directly!")
-    return self
 
 @register_to_tensor
 @property
@@ -801,11 +779,20 @@ def new_full(self, size, fill_value, *, dtype=None, device=None, requires_grad=F
         result.requires_grad = True
     return result
 
+_native_layout = Tensor.layout.fget
+_adapter_layouts = {
+    mindspore.strided: msadapter.strided,
+    mindspore.sparse_coo: msadapter.sparse_coo,
+    mindspore.sparse_csr: msadapter.sparse_csr,
+}
+
+
 @register_to_tensor
 @property
 def layout(self):
-    warnings.warn("MSAdapter does not support msadapter.layout currently, tensor.layout will return strided directly!")
-    return msadapter.strided
+    """Translate the native layout without replacing sparse component accessors."""
+    return _adapter_layouts[_native_layout(self)]
+
 
 @register_to_tensor
 def relu_(self):
@@ -1004,7 +991,7 @@ __TENSOR_PATCH_DICT__ = {
     "__init__": tensor_init_wrapper(Tensor.__init__),
     "__delattr__": tensor_attr_del_wrapper(Tensor.__delattr__),
     "_base": None, "mean": mean, "clamp": clamp,
-    "repeat_interleave": repeat_interleave, "is_sparse": False, "unsqueeze": unsqueeze,
+    "repeat_interleave": repeat_interleave, "unsqueeze": unsqueeze,
     "softmax": softmax, "amax": amax, "ceil": ceil, "cos": cos, "log": log, "round": round,
     "sin": sin, "sqrt": sqrt, "square": square, "sub": sub, "trunc": trunc, "abs": abs,
     "exp": exp, "floor": floor, "gather": gather, "matmul": matmul, "mul": mul, "ne": ne,
