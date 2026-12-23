@@ -14,4 +14,7 @@ A-NPU,A,分片及广播拷贝,失败,验证组,50f8bb6b218b,见 results.md,HP 28
 A-NPU-D,A,分片及广播拷贝,通过,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,步长文件及逐对 copy_,copy_check.py pairs --stride,两组输出正确,T1-08,A/check/run.Zee7tcOM/cp-pairs.log
 B-NPU,B,分片及广播拷贝,失败,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,无,copy_check.py plain,原生存在但 Adapter 缺入口,T1-08,B/check/run.EOaNjrXy/cp-plain.log
 B-NPU-D,B,分片及广播拷贝,通过,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,仅进程内绑定原生 mint,copy_check.py mint,两组输出正确,T1-08,B/check/run.EOaNjrXy/cp-mint.log
+B56-API,B+N56,13项接口检查,通过,验证组,B+385483d243d4 前端,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,仅替换 tensor.py,contracts.py,13/13,T1-08,n56-1223/check/run.00unibxj/checks.log
+B56-HP,B+N56,分片及广播拷贝,通过,验证组,B+385483d243d4 前端,见 results.md,HP 2859effd62cf,T1 拷贝最小复现,2026-12-23 单卡,仅替换 tensor.py,copy_check.py plain,两组正确且无注入,T1-08,n56-1223/check/run.7XPFsmFh/hp.log
+B56-ST,B+N56,导出与打包解包,通过,验证组,B+385483d243d4 前端,见 results.md,HP 2859effd62cf,分片切片,2026-12-23 单卡,仅替换 tensor.py,pytest 相关 UT 及 ST,4 passed,T1-08,n56-1223/check/run.pSxmAMOb/st.log
 A2-01,A2,合入后正式回归,未执行,,,,,,,,,,,

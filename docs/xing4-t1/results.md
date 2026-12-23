@@ -72,6 +72,12 @@ stride="$B_SRC/mindspore/python/mindspore/msadapter/_prims_common.py"
 "$py" -Bu "$tools/copy_check.py" mint
 ```
 
+## N56 修复后复验（独立于锁定 B）
+
+[Issue #1004](https://github.com/mindspore-ai/mindspore/issues/1004) / [正式 PR #1005](https://github.com/mindspore-ai/mindspore/pull/1005) 关联原 [#763](https://github.com/mindspore-ai/mindspore/issues/763)。该 PR 从 A 带入 #965，再直接导出原生算子；没有带入 B 的其他 15 个 PR。B 已含 #965，故验证副本只替换提交 `385483d243d4` 中的 `mindspore/python/mindspore/msadapter/ops/tensor.py`，不重复叠加整个 PR。
+
+在这个副本上，`contracts.py` 为 13/13；单卡 `copy_check.py plain` 不注入函数即得到上述两组正确输出；导出、类型注册和两种 non_blocking 的分片视图测试联合运行 4 passed。未单独重编 #1005 的完整包。A/B 原始结果及锁文件不变，等合入后在 A2 复核并补八卡通信与真实存取续训。
+
 ## 续跑顺序
 
 本轮未获得连续八卡窗口。先保留 A 原版首错，再用单独的 A 诊断进程逐项绕过，先核对完整分片构造，再按首次失败的 rank、阶段、栈和最小复现查重。B 训练随后先跑不带规避的原包，再验证诊断改动；不可把二者混报。未验收项还包括同权重同输入、30 步精度、存取续训和性能。表中 T1 编号仅为本轮跟踪键，不新增历史缺陷编号。

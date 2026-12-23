@@ -6,4 +6,4 @@ T1-04,N44,new_empty 拆开传入形状失败,主干与 MTP 接口对照,拆参�
 T1-05,F01 类型提升,promote_types 缺失,独立类型提升,失败,通过,独立检查/训练前,contracts.py promote_types,MindSpore,待分配,待核,#1000@f598abbaa812,P1,待主线及整网复验,results.md
 T1-06,CMP-007,foreach norm 与 mul_ 缺失,裁剪入口,缺失,可见,独立检查/训练前,contracts.py foreach,MindSpore,待分配,待核,#840@17b0e4138821 #965@e61e20d871e7,P1,待主线及整网复验,results.md
 T1-07,CMP-008,foreach add 和 add_ 缺失,优化器入口,缺失,可见,独立检查/训练前,contracts.py foreach,MindSpore,待分配,待核,#842@a03845fb275b #965@e61e20d871e7,P1,待主线及整网复验,results.md
-T1-08,N56,Adapter 缺少 _foreach_copy_,HP 分片和 DCP,缺失,缺失,独立检查/训练前,contracts.py _foreach_copy_,MindSpore,待分配,待核,#965@e61e20d871e7,P0,A/B 均遗留,results.md
+T1-08,N56,Adapter 缺少 _foreach_copy_,HP 分片和 DCP,缺失,缺失,独立检查/训练前,copy_check.py plain,MindSpore,王睿,#1004 / #763,#1005@385483d243d4 含 #965@e61e20d871e7,P0,原始 A/B 均遗留；B 加修复单卡通过待主线回归,results.md
