@@ -1,0 +1,11 @@
+# Source: https://github.com/mindspore-ai/mindspore  2026-12-23
+# PR SHA issue dependency (earlier PRs, comma separated)
+base 50f8bb6b218b4af490063d0af5089b82c74f0d50 next_gen -
+# Native view and clamp support already in base; see README.
+841 5c899c3e297b66827f8c2428d076e44378d94bfa N12 -
+934 acef44369a02dd617f81aa9d365eb4c643e6341f E01,N50 -
+993 136097e04b9e2ef5b3f7004cee2d274c2d9d1f7c E01,N73 934
+987 1d1be1d7064a8dabf4e95cd01911b804e3699b53 N15,N74 -
+965 e61e20d871e71d9f9bc291b978eb1cecb91784c9 CMP-007,CMP-008,N56 -
+840 17b0e4138821cba1a1a9b318be177700be3bf764 CMP-007 965
+842 a03845fb275ba5e00f0629c5a9aec8e6683c931f CMP-008 965
