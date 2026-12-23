@@ -1,5 +1,7 @@
 # Xing4 12.6B · T1 双路线验证交接
 
+先看 [本轮实测与复现步骤](results.md)、[问题跟踪](issues.csv) 和 [执行记录](runs.csv)。前端验证与八卡训练分开登记。
+
 **当前使用 [t1.lock](t1.lock) 的 16 项集成版**，见 [A/B 差异与全部开放 PR 筛选](pr-scope.md)。candidate.lock 是首批七项历史预检。安装后在隔离环境中设置 T1_ASSETS、T1_SIDE 和 CANN_HOME，运行 `bash docs/xing4-t1/probe.sh`。只做前端检查，api 输出为可见性清单，退出码不能代替功能判定。
 
 2026-12-23｜交接对象：构建、执行、问题跟进同事。**本分支可重建两套源码，不是通过验收的安装包。**
@@ -21,7 +23,7 @@
 ## 二、复建源码，不改当前 checkout
 
 Linux Bash 4+、Git 2.38+（本次本地预检 2.55）、完整历史，能从 GitHub 读取锁定提交。需要独立空间。仅在受信任环境构建已审阅的代码。
-交接分支的 HEAD 含工具，**不能当 A**。脚本读取 [candidate.lock](candidate.lock) 中的 SHA，缺对象时从官方仓按 SHA 获取，不跟随 PR 漂移，不创建远端分支。
+交接分支的 HEAD 含工具，**不能当 A**。下列命令读取 [t1.lock](t1.lock) 中的 SHA，缺对象时从官方仓按 SHA 获取，不跟随 PR 漂移，不创建远端分支。
 
 ```bash
 bash docs/xing4-t1/prepare.sh check t1.lock
@@ -45,7 +47,7 @@ git -C "$job/B" rev-parse 'HEAD^{tree}'
 | 4 | [#987](https://github.com/mindspore-ai/mindspore/pull/987) | N15/N74：grad、两个优化器状态保留分片，DCP 保存完整 |
 | 5–7 | [#965](https://github.com/mindspore-ai/mindspore/pull/965) → [#840](https://github.com/mindspore-ai/mindspore/pull/840)、[#842](https://github.com/mindspore-ai/mindspore/pull/842) | CMP-007/008：裁剪与批量加法；N56 的 Adapter 导出和复制另验 |
 
-基线已有 #923、#945、#944 对应能力（`e28dbffa286`、`7ce2f2b6c5c`、`545fec0c643`），不重复合并，尤其 clamp_min 反向实现有差别仍须测。#994 普通 mHC Pre 需按实际调用另选，#991 等性能优化放在独立 B+ 试验，防止混淆功能归因。
+基线已有 #923、#945、#944 对应能力（`e28dbffa286`、`7ce2f2b6c5c`、`545fec0c643`），不重复合并，尤其 clamp_min 反向实现有差别仍须测。#994 普通 mHC Pre 未选；本轮 B 已含 #991，性能归因时需独立消融。七项以外的九项和全部冲突见 [本轮清单](pr-scope.md)。
 
 两个特定冲突：#934 与 #993 的 mhc_post.py 采用 #993 的带反向版本；#841 与 #987 的 creation.py 保留 #987 的 sparse_coo_tensor、zeros_like 和导出，仅换入 #841 的视图实现。脚本对固定版本做校验，其他冲突停下复核。合成源码存在上游空白字符告警，非门禁通过结论。
 

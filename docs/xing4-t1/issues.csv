@@ -1,1 +1,9 @@
 问题ID,关联旧ID,根因摘要,触发阶段,A结果,B结果,首次失败rank及step,最小复现路径,责任仓,负责人,Issue,PR及SHA,阻塞级别,状态,正式回归版本及证据
+T1-01,F01,步长模块缺失；编译器和分片均依赖,训练器导入,失败,通过,独立检查/训练前,frontend.py plain,MindSpore,待分配,待核,#1000@f598abbaa812,P0,待主线及整网复验,results.md
+T1-02,F01 依赖链,进程组注册导入失败,仅补步长后,失败,可导入,独立检查/训练前,frontend.py stride,MindSpore,待分配,待核,#998@0c9863bdb3b1,P0,待主线及整网复验,results.md
+T1-03,N17,确定性填充开关缺失,HP 空权重初始化,失败,通过,独立检查/训练前,frontend.py defer,MindSpore,待分配,待核,#832@2654a5750997,P0,待主线及整网复验,results.md
+T1-04,N44,new_empty 拆开传入形状失败,主干与 MTP 接口对照,拆参失败 元组正常,均通过,独立检查/训练前,contracts.py split,MindSpore,待分配,待核,#958@91f241df3dfe #987@1d1be1d7064a,P1,待主线及整网复验,results.md
+T1-05,F01 类型提升,promote_types 缺失,独立类型提升,失败,通过,独立检查/训练前,contracts.py promote_types,MindSpore,待分配,待核,#1000@f598abbaa812,P1,待主线及整网复验,results.md
+T1-06,CMP-007,foreach norm 与 mul_ 缺失,裁剪入口,缺失,可见,独立检查/训练前,contracts.py foreach,MindSpore,待分配,待核,#840@17b0e4138821 #965@e61e20d871e7,P1,待主线及整网复验,results.md
+T1-07,CMP-008,foreach add 和 add_ 缺失,优化器入口,缺失,可见,独立检查/训练前,contracts.py foreach,MindSpore,待分配,待核,#842@a03845fb275b #965@e61e20d871e7,P1,待主线及整网复验,results.md
+T1-08,N56,Adapter 缺少 _foreach_copy_,HP 分片和 DCP,缺失,缺失,独立检查/训练前,contracts.py _foreach_copy_,MindSpore,待分配,待核,#965@e61e20d871e7,P0,A/B 均遗留,results.md

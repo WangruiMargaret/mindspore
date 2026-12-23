@@ -1,5 +1,17 @@
 run_id,路线,场景,状态,执行人,源码SHA及tree,包SHA256,HP及其他依赖,配置及输入摘要,设备及时间窗,诊断改动,启动命令,首错或结果,关联问题ID,日志及对照产物
 R1-01,R1,8卡24层3步,未执行,,,,,,,,,,,
-A-01,A,接口及8卡24层3步,未执行,,,,,,,,,,,
-B-01,B,接口及8卡24层3步,未执行,,,,,,,,,,,
+A-01,A,8卡24层3步,原包卡在导入/诊断待资源,,,,,,,,,,,
+B-01,B,8卡24层3步,待A先跑,,,,,,,,,,,
+A-FE,A,训练器,失败,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,无,frontend.py plain,缺 _prims_common,T1-01,A/check/run.vwzQ9zSi/plain.log
+A-D1,A,首错隔离,失败,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,仅 #1000 步长文件,frontend.py stride,缺 _register_process_group,T1-02,A/check/run.vwzQ9zSi/stride.log
+A-D2,A,模型初始化入口,失败,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,仅延迟编译器,frontend.py defer,无 deterministic,T1-03,A/check/run.vwzQ9zSi/defer.log
+A-D3,A,模型初始化入口,通过,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,延迟编译器及 #832 Python 模块,frontend.py defer-fill,INIT OK,T1-03,A/check/run.vwzQ9zSi/defer-fill.log
+A-API,A,13项检查,部分,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,无,contracts.py,2/13,T1-01至08,A/check/run.vwzQ9zSi/checks.log
+R1-API,R1,13项检查,通过,验证组,torch 2.7.1+cpu,-,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,无,contracts.py --r1,13/13,对照,A/check/run.tt1zdDKe/checks.log
+B-FE,B,训练器及初始化入口,通过,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,无,frontend.py plain,INIT OK,T1-01至03,B/check/run.OnKMLEzg/plain.log
+B-API,B,13项检查,部分,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 前端,无,contracts.py,12/13,T1-08,B/check/run.OnKMLEzg/checks.log
+A-NPU,A,分片及广播拷贝,失败,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,仅 #1000 步长文件,copy_check.py plain --stride,缺 _foreach_copy_,T1-08,A/check/run.2XtY9H0A/cp-plain.log
+A-NPU-D,A,分片及广播拷贝,通过,验证组,50f8bb6b218b,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,步长文件及逐对 copy_,copy_check.py pairs --stride,两组输出正确,T1-08,A/check/run.Zee7tcOM/cp-pairs.log
+B-NPU,B,分片及广播拷贝,失败,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,无,copy_check.py plain,原生存在但 Adapter 缺入口,T1-08,B/check/run.EOaNjrXy/cp-plain.log
+B-NPU-D,B,分片及广播拷贝,通过,验证组,tree 5366480e83b2,见 results.md,HP 2859effd62cf,T1 Wiki 3步配方,2026-12-23 单卡,仅进程内绑定原生 mint,copy_check.py mint,两组输出正确,T1-08,B/check/run.EOaNjrXy/cp-mint.log
 A2-01,A2,合入后正式回归,未执行,,,,,,,,,,,
