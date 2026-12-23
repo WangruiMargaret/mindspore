@@ -1,5 +1,7 @@
 # Xing4 12.6B · T1 双路线验证交接
 
+**当前使用 [t1.lock](t1.lock) 的 16 项集成版**，见 [A/B 差异与全部开放 PR 筛选](pr-scope.md)。candidate.lock 是首批七项历史预检。安装后在隔离环境中设置 T1_ASSETS、T1_SIDE 和 CANN_HOME，运行 `bash docs/xing4-t1/probe.sh`。只做前端检查，api 输出为可见性清单，退出码不能代替功能判定。
+
 2026-12-23｜交接对象：构建、执行、问题跟进同事。**本分支可重建两套源码，不是通过验收的安装包。**
 先确认版本，再看执行记录；没有结果时不要填“通过”。以下路径均相对于本目录，命令从 MindSpore 仓根目录运行。
 
@@ -22,17 +24,17 @@ Linux Bash 4+、Git 2.38+（本次本地预检 2.55）、完整历史，能从 G
 交接分支的 HEAD 含工具，**不能当 A**。脚本读取 [candidate.lock](candidate.lock) 中的 SHA，缺对象时从官方仓按 SHA 获取，不跟随 PR 漂移，不创建远端分支。
 
 ```bash
-bash docs/xing4-t1/prepare.sh check
+bash docs/xing4-t1/prepare.sh check t1.lock
 # 以下在个人工作目录有足够空间时运行，两个目标目录必须不存在
 job=$(mktemp -d "/data/$(id -un)/t1.XXXXXXXX")
-bash docs/xing4-t1/prepare.sh A candidate.lock "$job/A"
-bash docs/xing4-t1/prepare.sh B candidate.lock "$job/B"
+bash docs/xing4-t1/prepare.sh A t1.lock "$job/A"
+bash docs/xing4-t1/prepare.sh B t1.lock "$job/B"
 git -C "$job/A" rev-parse HEAD
 git -C "$job/B" rev-parse 'HEAD^{tree}'
 ```
 
 - A：[50f8bb6b218b4af490063d0af5089b82c74f0d50](https://github.com/mindspore-ai/mindspore/commit/50f8bb6b218b4af490063d0af5089b82c74f0d50)，不是浮动的分支名。
-- B：源码树 `a81752f151f12d3d115fffda438de1fe258070b9`，仅用于联调。脚本生成本地临时合并提交，以 tree 比对内容，不提交到主线。
+- B：源码树 `5366480e83b23204ecc371bde4e6973108d010ef`，仅用于联调。脚本生成本地临时合并提交，以 tree 比对内容，不提交到主线。
 - 首批仅覆盖下表。全组补报格式：问题 ID、仓库、PR、完整 SHA、依赖、目标配置是否命中、责任人、最小复现。另存为新 lock（传绝对路径），复核基线后再更新。PR 改写导致旧 SHA 不可取时找构建人索取已归档源码或包，不静默换版。
 - A2：重新获取 `git ls-remote https://github.com/mindspore-ai/mindspore.git refs/heads/next_gen` 的结果，另建只含 `base 完整SHA next_gen -` 的文件，用 A 模式准备。保存历史 lock，不在旧 B 上改。
 

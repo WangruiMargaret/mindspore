@@ -24,6 +24,47 @@ tip=
 count=0
 post=mindspore/python/mindspore/msa_thirdparty/cann_ops_transformer/ops/mhc/mhc_post/mhc_post.py
 creation=mindspore/python/mindspore/msadapter/ops/creation.py
+resolve_extra() (
+  cd "$(git rev-parse --show-toplevel)" || return 1
+  local msa=mindspore/python/mindspore/msadapter
+  local paths side=ours item blob tmp
+  case "$id:$sha" in
+    970:6b0ce1a9177f91bd4caf8e7acaa56062e7f255c4) paths=("$msa/_tensor.py") ;;
+    1000:f598abbaa812527ff5a7f79f9d364e11906d226b) paths=("$msa/_prims_common.py" "$msa/ops/_promotion.py") ;;
+    980:561736433a99cf959d8c25658d0892610214ca55) paths=(mindspore/python/mindspore/msa_thirdparty/torch_npu/__init__.py) ;;
+    958:91f241df3dfec55c3f8f9569a5bcff003114aa8f) paths=("$msa/_tensor.py"); side=theirs ;;
+    815:8d308bf4ef73ce6c1a6a6180e6b3dacfc4b2e62e) paths=("$msa/ops/other.py") ;;
+    *) return 1 ;;
+  esac
+  [[ $(git merge-tree --write-tree --name-only --no-messages "$tip" "$sha" | tail -n +2) == "$(printf '%s\n' "${paths[@]}")" ]] || return 1
+  tmp=$(mktemp -d) || return 1
+  trap 'rm -f "$tmp/index"; rmdir "$tmp"' EXIT
+  export GIT_INDEX_FILE="$tmp/index"
+  git read-tree "${tree%%$'\n'*}" || return 1
+  for item in "${paths[@]}"; do
+    if [[ $id == 1000 && $item == */_promotion.py ]]; then
+      # Keep shared Core promotion rules; add only the public wrapper and its dtype sets.
+      blob=$({
+        git show "$sha:$item" | sed -n '1,/^def _promote_integral/{ /^def _promote_integral/d; /^_SIGNED_BY_BITS/d; s/from mindspore import ops/from mindspore.common.type_promotion import promote_dtype, promote_tensors/; p; }'
+        git show "$sha:$item" | sed -n '/^def promote_types/,/^def promote_tensors/{ /^def promote_tensors/d; p; }'
+        echo '__all__ = ["normalize_scalar", "promote_dtype", "promote_tensors", "promote_types"]'
+      } | git hash-object -w --stdin) || return 1
+    elif [[ $id == 970 ]]; then
+      # #815 dispatches first. Keep #970's short circuit in the dense fallback only.
+      blob=$(git show "$tip:$item" | sed "/^def _clone_tensor(self):$/,+1s/if _device_to_ms(self.device.type) == 'CPU' and not HAS_OP_PLUGIN:/if not HAS_OP_PLUGIN and _device_to_ms(self.device.type) == 'CPU':/" | git hash-object -w --stdin) || return 1
+    elif [[ $id == 1000 ]]; then
+      blob=$(git rev-parse "$sha:$item") || return 1
+    else
+      blob=$(git show ":$item" | awk -v choice="$side" '
+        /^<<<<<<< / {skip=(choice=="theirs"); next}
+        /^=======/ {skip=!skip; next}
+        /^>>>>>>> / {skip=0; next}
+        !skip' | git hash-object -w --stdin) || return 1
+    fi
+    git update-index --add --cacheinfo "100644,$blob,$item" || return 1
+  done
+  git write-tree
+)
 resolve_known() (
   cd "$(git rev-parse --show-toplevel)" || return 1
   case "$id:$sha" in
@@ -81,7 +122,7 @@ while read -r id sha scope deps extra || [[ -n $id ]]; do
   echo "try #$id $sha ($scope)"
   tree=$(git merge-tree --write-tree "$tip" "$sha" </dev/null) || {
     [[ $? == 1 ]] || fail "merge-tree failed at #$id"
-    if resolved=$(resolve_known); then
+    if resolved=$(resolve_known) || resolved=$(resolve_extra); then
       echo "resolved reviewed overlap for #$id"
       tree=$resolved
     else
@@ -99,6 +140,8 @@ if [[ $mode != A ]]; then
   [[ $count -gt 0 ]] || fail "empty patch set"
   if [[ $lock == candidate.lock ]]; then
     [[ $(git rev-parse "$tip^{tree}") == a81752f151f12d3d115fffda438de1fe258070b9 ]] || fail "unexpected candidate tree"
+  elif [[ $lock == t1.lock ]]; then
+    [[ $(git rev-parse "$tip^{tree}") == 5366480e83b23204ecc371bde4e6973108d010ef ]] || fail "unexpected T1 tree"
   fi
   echo "B=$tip PRs=$count"
 fi
