@@ -7,7 +7,7 @@ inline static ${return_type} ${op_name}_view_impl(${call_args_with_type}) {
   if (EnableDispatch()) {
     device_target = get_device(${call_args});
   } else {
-    device_target = GetDeviceTarget();
+    device_target = IsMetaInput(${input}) ? device::DeviceType::kMeta : GetDeviceTarget();
   }
   if (device_target != device::DeviceType::kMeta && HasMetaInput(${call_args})) {
     device_target = device::DeviceType::kMeta;

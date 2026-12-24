@@ -1,4 +1,5 @@
 """sparse"""
+from contextlib import nullcontext
 from typing import Optional
 from mindspore import Tensor
 from ..parameter import Parameter
@@ -33,7 +34,7 @@ class Embedding(Module):
                  max_norm: Optional[float] = None, norm_type: float = 2., scale_grad_by_freq: bool = False,
                  sparse: bool = False, _weight: Optional[Tensor] = None, _freeze: bool = False,
                  dtype=None, device=None) -> None:
-        factory_kwargs = {'dtype': dtype}
+        factory_kwargs = {'device': device, 'dtype': dtype}
         super().__init__()
         self.num_embeddings = num_embeddings
         self.embedding_dim = embedding_dim
@@ -59,17 +60,22 @@ class Embedding(Module):
         self.sparse = sparse
 
     def reset_parameters(self) -> None:
-        init.normal_(self.weight)
-        self._fill_padding_idx_with_zero()
+        # Initialize CPU views on their owning device even when Ascend is the default.
+        device = self.weight.device
+        with device if device.type == "cpu" else nullcontext():
+            init.normal_(self.weight)
+            self._fill_padding_idx_with_zero()
 
     def _fill_padding_idx_with_zero(self) -> None:
         if self.padding_idx is not None:
-            self.weight.detach()[self.padding_idx] = 0
+            init.zeros_(self.weight.detach().narrow(0, self.padding_idx, 1))
 
     def forward(self, input: Tensor) -> Tensor:
-        return F.embedding(
-            input, self.weight, self.padding_idx, self.max_norm,
-            self.norm_type, self.scale_grad_by_freq)
+        device = self.weight.device
+        with device if device.type == "cpu" and input.device.type == "cpu" else nullcontext():
+            return F.embedding(
+                input, self.weight, self.padding_idx, self.max_norm,
+                self.norm_type, self.scale_grad_by_freq)
 
     def extra_repr(self) -> str:
         s = '{num_embeddings}, {embedding_dim}'

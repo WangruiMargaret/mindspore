@@ -6,6 +6,7 @@
 import math
 import operator
 import warnings
+from functools import wraps
 from types import FunctionType, MethodType
 from typing import Sequence, List
 import numpy as np
@@ -388,27 +389,50 @@ def new(self, data=None):
 Tensor.new = new
 StubTensor.new = new
 
-if not HAS_OP_PLUGIN:
-    npu_fill_ = Tensor.fill_
+_native_fill_ = Tensor.fill_
 
-    CACHE_DEVICE_TARGET = None
-    def fill_(self, data=None):
-        """Fill the tensor in place with a scalar value."""
-        if data is None:
-            raise ValueError("fill_(): data cannot be None.")
-        global CACHE_DEVICE_TARGET
-        if CACHE_DEVICE_TARGET is None or CACHE_DEVICE_TARGET == "CPU":
-            CACHE_DEVICE_TARGET = mindspore.get_context('device_target')
-        if CACHE_DEVICE_TARGET == 'CPU':
-            np_data = np.ones(self.shape, dtype=np.float32) * data
-            tensor_data = mindspore.Tensor(np_data, dtype=self.dtype)
-            self.copy_(tensor_data)
-        else:
-            npu_fill_(self, data)
+
+@register_to_tensor()
+def fill_(self, data):
+    """Fill the destination in place, keeping CPU scalars at their original precision."""
+    if data is None:
+        raise ValueError("fill_(): data cannot be None.")
+    if self.device.type == "cpu":
+        if not HAS_OP_PLUGIN:
+            self.copy_(mindspore.Tensor(np.full(self.shape, data), dtype=self.dtype, device="CPU"))
+            return self
+        if self.dtype == mindspore.float64 and isinstance(data, float):
+            # The native Python scalar overload converts a float through FP32.
+            data = mindspore.Tensor(np.asarray(data, dtype=np.float64), device="CPU")
+    return _native_fill_(self, data)
+
+
+def _preserve_inplace_identity(method):
+    """Dispatch subclass mutations before running native in-place operations."""
+    @wraps(method)
+    def inplace(self, *args, **kwargs):
+        if msadapter.overrides.has_torch_function((self,)):
+            return msadapter.overrides.handle_torch_function(
+                inplace, (self,), self, *args, **kwargs)
+        method(self, *args, **kwargs)
         return self
+    return inplace
 
-    Tensor.fill_ = fill_
-    StubTensor.fill_ = fill_
+
+for _inplace_name in ('uniform_', 'normal_', 'fill_'):
+    register_to_tensor(func_name=_inplace_name)(
+        _preserve_inplace_identity(getattr(Tensor, _inplace_name)))
+
+
+_native_copy_ = Tensor.copy_
+
+
+@register_to_tensor()
+def copy_(self, src, non_blocking=False):
+    """Keep native autograd checks and the original Python object for meta copies."""
+    result = _native_copy_(self, src, non_blocking=non_blocking)
+    return self if self.is_meta else result
+
 
 def is_shared(*arg, **kwarg):
     return False
@@ -746,9 +770,9 @@ def new_ones(self, *size, dtype=None, device=None, requires_grad=False, layout=N
         dtype = self.dtype
     if device is None:
         device = self.device
-    if isinstance(size[0], tuple):
+    if isinstance(size[0], (tuple, list)):
         size = size[0]
-    return msadapter.ones(*size, dtype=dtype, device=device, requires_grad=requires_grad)
+    return msadapter.ones(size, dtype=dtype, device=device, requires_grad=requires_grad)
 
 @register_to_tensor()
 def new_zeros(self, *size, dtype=None, device=None, requires_grad=False, layout=msadapter.strided, pin_memory=False):
@@ -756,9 +780,9 @@ def new_zeros(self, *size, dtype=None, device=None, requires_grad=False, layout=
         dtype = self.dtype
     if device is None:
         device = self.device
-    if isinstance(size[0], tuple):
+    if isinstance(size[0], (tuple, list)):
         size = size[0]
-    return msadapter.zeros(*size, dtype=dtype, device=device, requires_grad=requires_grad)
+    return msadapter.zeros(size, dtype=dtype, device=device, requires_grad=requires_grad)
 
 
 ori_new_full = Tensor.new_full

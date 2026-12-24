@@ -189,6 +189,13 @@ def calculate_gain(nonlinearity, param=None):
     raise ValueError(f"Unsupported nonlinearity {nonlinearity}")
 
 
+def _use_inplace_random(tensor, generator):
+    """Use the local shard or the supplied accelerator RNG instead of a host initializer."""
+    if msadapter.overrides.has_torch_function((tensor,)) or tensor.is_meta:
+        return True
+    return generator is not None and tensor.device.type != "cpu"
+
+
 def uniform_(
     tensor: Tensor,
     a: float = 0.0,
@@ -219,11 +226,8 @@ def uniform_(
                 "For 'uniform_', the type of 'generator' should be Generator or None, "
                 f"but got {type(generator)}."
             )
-        if tensor.device.type == 'meta':
-            from mindspore._c_expression import _unsafe_set_version_counter  # pylint: disable=import-outside-toplevel
-            # Meta initialization has no storage or RNG work, but remains an inplace operation.
-            _unsafe_set_version_counter([tensor], [tensor._version + 1])  # pylint: disable=protected-access
-            return tensor
+        if _use_inplace_random(tensor, generator):
+            return tensor.uniform_(a, b, generator=generator)
         tensor.copy_(initializer(Uniform(a, b), tensor.shape, tensor.dtype))
     return tensor
 
@@ -267,6 +271,8 @@ def normal_(
         >>> nn.init.normal_(w)
     """
     with msadapter.no_grad():
+        if _use_inplace_random(tensor, generator):
+            return tensor.normal_(mean, std, generator=generator)
         tensor.copy_(initializer(Normal(std, mean), tensor.shape, tensor.dtype))
     return tensor
 
@@ -349,6 +355,8 @@ def constant_(tensor: Tensor, val: float) -> Tensor:
         >>> nn.init.constant_(w, 0.3)
     """
     with msadapter.no_grad():
+        if msadapter.overrides.has_torch_function((tensor,)) or tensor.is_meta:
+            return tensor.fill_(val)
         tensor.copy_(initializer(Constant(val), tensor.shape, tensor.dtype))
     return tensor
 
@@ -364,6 +372,8 @@ def ones_(tensor: Tensor) -> Tensor:
         >>> nn.init.ones_(w)
     """
     with msadapter.no_grad():
+        if msadapter.overrides.has_torch_function((tensor,)) or tensor.is_meta:
+            return tensor.fill_(1)
         tensor.copy_(initializer('ones', tensor.shape, tensor.dtype))
     return tensor
 
@@ -379,6 +389,8 @@ def zeros_(tensor: Tensor) -> Tensor:
         >>> nn.init.zeros_(w)
     """
     with msadapter.no_grad():
+        if msadapter.overrides.has_torch_function((tensor,)) or tensor.is_meta:
+            return tensor.fill_(0)
         tensor.copy_(initializer('zeros', tensor.shape, tensor.dtype))
     return tensor
 
@@ -464,7 +476,7 @@ def xavier_uniform_(
     std = gain * math.sqrt(2.0 / float(fan_in + fan_out))
     a = math.sqrt(3.0) * std  # Calculate uniform bounds from standard deviation
 
-    return uniform_(tensor, -a, a)
+    return uniform_(tensor, -a, a, generator=generator)
 
 
 def xavier_normal_(
@@ -503,7 +515,7 @@ def xavier_normal_(
     fan_in, fan_out = _calculate_fan_in_and_fan_out(tensor)
     std = gain * math.sqrt(2.0 / float(fan_in + fan_out))
 
-    return normal_(tensor, 0.0, std)
+    return normal_(tensor, 0.0, std, generator=generator)
 
 
 def _calculate_correct_fan(tensor, mode):
@@ -567,7 +579,7 @@ def kaiming_uniform_(
     gain = calculate_gain(nonlinearity, a)
     std = gain / math.sqrt(fan)
     bound = math.sqrt(3.0) * std  # Calculate uniform bounds from standard deviation
-    return uniform_(tensor, -bound, bound)
+    return uniform_(tensor, -bound, bound, generator=generator)
 
 
 def kaiming_normal_(
@@ -619,7 +631,7 @@ def kaiming_normal_(
     fan = _calculate_correct_fan(tensor, mode)
     gain = calculate_gain(nonlinearity, a)
     std = gain / math.sqrt(fan)
-    return normal_(tensor, 0, std)
+    return normal_(tensor, 0, std, generator=generator)
 
 
 def orthogonal_(

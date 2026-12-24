@@ -98,7 +98,7 @@ mindspore::tensor::TensorPtr reshape_impl_inner(const mindspore::tensor::TensorP
   if (EnableDispatch()) {
     device_target = get_device(input);
   } else {
-    device_target = GetDeviceTarget();
+    device_target = IsMetaInput(input) ? device::DeviceType::kMeta : GetDeviceTarget();
   }
   if (device_target != device::DeviceType::kMeta && HasMetaInput(input)) {
     device_target = device::DeviceType::kMeta;
