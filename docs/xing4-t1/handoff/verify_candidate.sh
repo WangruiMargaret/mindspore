@@ -48,6 +48,19 @@ print("IMPORT_OK")
 PY
 ) 2>&1 | tee "$work/import.log"
 for route in r1 A; do
+    if [[ $route == A ]]; then
+        # Allow NPU resources to drain; never retry a failed training run.
+        deadline=$((SECONDS + 120))
+        until python3 -B scripts/idle.py 0,1,2,3,4,5,6,7; do
+            rc=$?
+            if (( rc != 75 || SECONDS >= deadline )); then
+                echo "Route 2 preflight failed ($rc); keep route 1: $work/r1.log" >&2
+                exit "$rc"
+            fi
+            echo "Waiting for all eight devices before route 2..." >&2
+            sleep 5
+        done
+    fi
     bash scripts/t1.sh "$route-acc" | tee "$work/$route.log"
 done
 r1=$(sed -n 's/^RESULT=//p' "$work/r1.log")
