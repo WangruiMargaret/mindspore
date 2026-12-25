@@ -1,0 +1,21 @@
+# mindspore-ai/mindspore → WangruiMargaret/mindspore xing4/t1-integration-20261225
+# source original_sha integrated_tip scope
+next_gen 2b4d58be463b048c88adf52517b95e43960a3280 2b4d58be463b048c88adf52517b95e43960a3280 frozen
+954 3099cdb94cdf79f2ab96938305b8e3597a340874 07efe120e74 rng
+934 bcb68a45ff581521b7ce9b7ef1172228587e98ad ce7a07ee22b bridge
+993 136097e04b9e2ef5b3f7004cee2d274c2d9d1f7c abe66848bc5 mhc-post-backward
+839 bff0fd9be627ea5abca08a6aca98557ab6a2a5cb 3244bad5237 meta-creation-merged
+987 98ef4980d362f731dee6c9a1e6a6215fa4bed741 ef1db5c5bac grad-and-host-merged
+998 a4f4ef19037a5454eb4618723a97768007684ac9 06de8b19512 distributed
+1017 9b3bd1ad45bb843bc3427fa714479c09c7592e24 289ca5f9a32 meta-view-data
+1018 4df34d2d8ca6ed0fd06e188215a11731b7c5b284 e1c430f1971 dtensor-merged
+1019 6ab846f5ca0f8328ef08ec1880876991064325b7 5c8f43f0b42666d91f71dfc839add83d2555bc76 topk
+integration 97b313ba19770d815b833b002b8433589af74099 97b313ba19770d815b833b002b8433589af74099 dropout-grad-zeros-like-device
+# HP historical reference: 2859effd62cf + edits; not a claim of clean cherry-picks
+# Current upstream PR snapshots (not verified source hashes of the historical overlay)
+# HP 1840 cab4a0a75170b9bb8f180f890df590bfcd7b2bce merged
+# HP 2069 5b331c4dd4a8d2c340df925552e60b0dd936c63a merged
+# HP 2055 2ea91efa3739d5e770a7b6d17dd0317d2dfd04eb merged
+# HP 2057 573e46efa3d80a9186e968b5ef9e4359eb5749a0 open
+# HP 2059 2456e9a9ee0e997988f307a726d8cc248e83c9df merged
+# HP 2083 9deee43bc074a8aaf4539e3e22a911411af90f03 merged
