@@ -40,7 +40,6 @@ from mindspore.ops.auto_generate import UniformExt, NormalTensorTensor, \
 from mindspore.ops.auto_generate.gen_ops_prim import inplace_exponential_op
 from mindspore._c_expression import _uniform__instance
 from mindspore._c_expression import _randperm_instance
-from mindspore.ops._utils.utils import create_meta_tensor, is_meta_creation
 
 inplace_normal_ = InplaceNormal()
 normal_tensor_tensor_op = NormalTensorTensor()
@@ -1336,9 +1335,6 @@ def randperm_ext(n, *, generator=None, dtype=None, device=None, pin_memory=False
     """
     if generator is not None and not isinstance(generator, mindspore.Generator):
         raise TypeError("For 'randperm_ext', 'generator' must be a mindspore.Generator or None.")
-    if is_meta_creation("randperm", device):
-        n_value = n.item() if isinstance(n, Tensor) else n
-        return create_meta_tensor((int(n_value),), dtype if dtype is not None else mstype.int64)
     return _randperm_instance(n, generator=generator, dtype=dtype, device=device, pin_memory=pin_memory)
 
 
