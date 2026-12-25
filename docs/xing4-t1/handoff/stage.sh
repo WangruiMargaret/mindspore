@@ -17,13 +17,14 @@ sha256sum "$wheel" "$plugin" > manifests/artifacts.sha256
 python3 -m zipfile -e "$wheel" .
 test -d mindspore/msadapter
 test -d mindspore/msa_thirdparty
-for name in msadapter msa_thirdparty cann_ops_transformer; do
+test -f msadapter/__init__.py
+for name in msa_thirdparty cann_ops_transformer; do
     test ! -e "$name" || { echo "Unexpected wheel alias $name: verify packaging"; exit 1; }
 done
 # Only the wheel's own namespaces may resolve. No reference frontend overlays.
 ln -s mindspore/msa_thirdparty/cann_ops_transformer cann_ops_transformer
 test -f cann_ops_transformer/__init__.py
-find assets scripts packages mindspore hyper_parallel reference -type f ! -path '*/__pycache__/*' -print0 |
+find assets scripts packages mindspore msadapter hyper_parallel reference -type f ! -path '*/__pycache__/*' -print0 |
     sort -z | xargs -0 sha256sum > manifests/kit.sha256
 bash scripts/t1.sh check
 echo 'Staged only. Rerun both routes before signing off.'

@@ -2,6 +2,22 @@
 
 **先复核参考数据，再验新包。** GitHub 只提供源码、清单和工具；模型、输入、环境、worker 和原始证据从内部授权渠道领取。不要将内部包上传到公开仓。
 
+会议材料：[T 配置转测沟通话术](Xing4_T配置转测沟通话术.md)。
+
+### 交付状态（2026-12-25 18:32 CST）
+
+- 参考包：独立解包及历史数据比对通过，结果见第 3 节。这是复核已有记录，不是重新训练。
+- 候选版本 `ae5fd115ac2`：已补齐 Ascend dropout 反向的设备参数，并清除 randperm 对已删除 meta 辅助函数的引用。原生构建成功后仅重新打包 Python 修复，包内 CRC 差异为 random_func.py 和 RECORD。请勿使用修复前的 wheel。
+- 已在独立目录从新包启动，确认 MindSpore、内嵌 Adapter 和 HP 来源，插件启用标志、实际映射路径及 368 个算子注册通过，HP TextTrainer 可导入。插件按相同编译参数和依赖复用缓存，重编 less_ext.cc 和 reg.cc；导出 LessScalar。启用插件时 CPU 非原地比较 [1,2,3] < 2 结果正确，不代表 NPU 整网通过。
+- 本轮未获得八张同时空闲的卡，未启动训练。请使用下列 SHA256 对应的 CPython 3.11 Linux aarch64 制品，勿根据包内通用标签跨平台安装。
+
+|文件|SHA256|
+|---|---|
+|mindspore-3.0.0b0-cp311-cp311-linux_aarch64.whl|8453fbf3fb193531cbefd9db6fd1d751c59f23cc2ab82cf7aff439819950f5e6|
+|libms_op_plugin.so|a645454ae6469f529a67ef29ff1ab1ef0d2dbcf0b1c0e65940d81d63a7e7b512|
+
+- 签收前需记录新包与插件 SHA256、双路线 RESULT 路径及比对输出。当前新版本的 loss、grad_norm 均为**待测**，不沿用参考包结果。
+
 ## 1. 测什么
 
 单机 Ascend 950DT ×8，T1 24 层，序列 4096，global batch 16、micro batch 1，dp_shard_size=8、edp_shard_size=2，Muon、全重计算、seed 42、确定性开启。两条路线使用同一份 HP、模型配置和已切分输入，独立初始化。先验证 3 步训练；性能另跑，不用耗时判精度。
@@ -10,7 +26,7 @@
 |---|---|
 |路线 1|HP + Python 3.11.16、PyTorch 2.7.1、torch_npu 2.7.1.post10、torchdata 0.11.0，作为对照|
 |路线 2 参考包|HP + 内嵌 MSAdapter + MS 3.0.0b0，Python 3.11.6，基线 87e52e7d25a 加当次适配与插件；不能仅安装旧 wheel 复现|
-|路线 2 新候选|[个人仓固定提交](https://github.com/WangruiMargaret/mindspore/commit/97b313ba19770d815b833b002b8433589af74099)，next_gen 2b4d58be463b + #954、#934、#993、#839、#987、#998、#1017、#1018、#1019；**需独立构建和八卡复验**|
+|路线 2 新候选|[个人仓固定提交](https://github.com/WangruiMargaret/mindspore/commit/ae5fd115ac2c9c63e1b8a87a2d6c68b87c711020)，next_gen 2b4d58be463b + #954、#934、#993、#839、#987、#998、#1017、#1018、#1019；**待八卡复验**|
 |HP|GitCode Zhiwei-Yan/hyper-parallel-personal 2859effd62cf + 现场适配；以内部包 hyper_parallel 实际文件和 manifests/kit.sha256 为准，不替换为 master|
 |系统|openEuler 24.03 LTS-SP3 aarch64，驱动 25.1.rc3.2，CANN 9.2.0，cMHC-920-a4ce4650，Transformers 5.21.0，NumPy 1.26.4|
 
@@ -32,9 +48,12 @@ bash scripts/t1.sh check
 check 只验文件、依赖元数据和历史结果，不启动训练。新候选请从交付人领取与上述 SHA 对应的 wheel 和匹配的 libms_op_plugin.so；在参考目录执行以下命令，**不要把参考包的 Adapter 覆盖到新包**：
 
 ~~~bash
+cp /absolute/handoff/{stage.sh,verify_candidate.sh} scripts/
 bash scripts/stage.sh /absolute/candidate.whl /absolute/libms_op_plugin.so ../t1-new
 cd ../t1-new
 ~~~
+
+将 /absolute/handoff 替换为本指南所在目录。首版参考归档中的 stage.sh 不支持新包自带的 msadapter，必须同步以上两份脚本。候选目录可直接运行 `bash scripts/verify_candidate.sh`，依次验证导入、启动双路线并比对；退出码 75 表示资源检查未通过，不能视为精度通过。查看 EVIDENCE 目录下的 import.log 和 precision.log。若已执行此流程，无须重复以下手动训练。
 
 若构建物或包布局检查未通过，停止并反馈。只复跑历史版本时跳过此段，留在 t1-ref。确认独占八卡后顺序执行，每次记录终端 RESULT= 的绝对路径。多份副本共机时设 T1_LOCK 为同一可写锁文件。默认超时 900 秒，可用 T1_TIMEOUT 调整。
 
