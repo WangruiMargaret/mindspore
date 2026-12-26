@@ -177,6 +177,8 @@ print(a.tolist())
 
 ## stream-02
 
+[准备环境并同时复现 02、03](kda-02-03.md) · [流句柄方案](kda-02-03-design.md#stream)
+
 **待审02 · KDA 流句柄｜路线 2，Ascend 单卡。**
 
 ```python
@@ -186,6 +188,8 @@ print(torch.npu.current_stream().npu_stream)
 观察：`Stream` 缺 `npu_stream`，影响 `fla_npu/ops/ascendc/_runtime.py:188` 的直接取值。核对底层句柄类型、当前设备和生命周期，验证默认流、切换流、退出恢复及真实 ctypes 调用；不能用 Python 对象地址代替流句柄。
 
 ## format-03
+
+[准备环境并同时复现 02、03](kda-02-03.md) · [存储格式方案](kda-02-03-design.md#format)
 
 **待审03 · KDA 存储格式｜路线 2，Ascend 单卡。**
 
