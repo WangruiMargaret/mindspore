@@ -202,6 +202,8 @@ print(torch_npu.get_npu_format(x))
 
 ## dsa-07
 
+[准备环境并同时复现 07、08](dsa-07-08.md) · [稀疏注意力适配建议](dsa-07-08-design.md#attention)
+
 **待审07 · DSA 稀疏注意力｜路线 2，无卡查入口。**
 
 ```python
@@ -213,6 +215,8 @@ print(torch_npu.npu_sparse_flash_attention)
 
 ## dsa-08
 
+[准备环境并同时复现 07、08](dsa-07-08.md) · [融合 KL 适配建议](dsa-07-08-design.md#kl)
+
 **待审08 · DSA 融合 KL 梯度｜路线 2，无卡查入口。**
 
 ```python
@@ -220,4 +224,4 @@ import torch_npu
 print(torch_npu.npu_sparse_lightning_indexer_grad_kl_loss)
 ```
 
-观察：`AttributeError`。定位 HP `dsa_kl_loss.py:45` 的旧导入，核实使用的后端、参数顺序和梯度输出。用同一输入与路线 1 或可信参考对照 KL 损失和各路梯度，登记误差与阈值；旧入口缺失不代表所有 KL 路径失败。
+观察：上述属性访问报 `AttributeError`，现场 HP `dsa_kl_loss.py:45` 的具名导入报 `ImportError`。用同一输入与路线 1 或可信参考对照 KL 损失和各路梯度，登记误差与阈值；该入口缺失不代表所有 KL 路径失败。
