@@ -1,0 +1,54 @@
+[
+  {
+    "shape": [
+      8,
+      4
+    ],
+    "attempts": 4,
+    "matched": {
+      "direct": 4,
+      "replay": 4,
+      "legacy_first": 0,
+      "legacy_second": 0
+    }
+  },
+  {
+    "shape": [
+      4096,
+      64
+    ],
+    "attempts": 4,
+    "matched": {
+      "direct": 4,
+      "replay": 4,
+      "legacy_first": 0,
+      "legacy_second": 0
+    }
+  },
+  {
+    "shape": [
+      4096,
+      128
+    ],
+    "attempts": 4,
+    "matched": {
+      "direct": 4,
+      "replay": 4,
+      "legacy_first": 0,
+      "legacy_second": 0
+    }
+  },
+  {
+    "shape": [
+      4096,
+      256
+    ],
+    "attempts": 4,
+    "matched": {
+      "direct": 4,
+      "replay": 4,
+      "legacy_first": 0,
+      "legacy_second": 0
+    }
+  }
+]

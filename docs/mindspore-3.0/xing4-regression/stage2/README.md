@@ -35,3 +35,13 @@
 
 - [#816](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816) 同提交复测已通过 UT_CPP，#813 段错误未在本轮复现。
 - [#814](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/814) 代码检查通过。UT_Python_Group6 的 test_switch_layer_env_eliminate 已显示 1 passed，随后进程报告 terminate called without an active exception。已发起同提交复测，尚不能归因于告警修改。
+
+## Host CPU 生成器对照与门禁复核
+
+在同一个 PyTorch CPU 环境中，使用 FP32 正态分布（标准差 0.02），对 8×4、4096×64、4096×128、4096×256 四种诊断形状各测试四个种子。每次连续采样两次，保存首次采样后的生成器状态。种子为 1729、1730、2147483651 和 1099511629397。
+
+- 直接重新设种后第一批以及恢复状态后第二批均为 16/16 逐值一致。
+- 单独编译 bb8d6b63c17a 的 CPU 插件 SplitMix64，分别按偏移 0 和 10 派生种子再创建生成器。第一批、第二批与参照均为 0/16 一致。见[对照计数](ab38.json)。
+- 此实验只隔离种子转换逻辑。不能仅将 Generator 拆回 seed 与 offset 后复用旧转换。后续需要保留生成器完整采样状态，并在实际插件端验证。
+
+[#1092 复测 #818](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/818) 已通过上轮失败的 Group6，Group8 的 test_celllist_with_inconsistent_params 显示 1 passed 后进程异常终止。退出栈涉及 FuncGraphManager 清理、NameSpace 析构和 GIL 获取，尚未证明与设备告警修改有关。
