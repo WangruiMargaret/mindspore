@@ -111,3 +111,9 @@ CPU 隔离实验直接调用 Host 行初始化入口。PTA 使用原生实现，
 建议按一个公共参数转换问题跟踪上述 6 个入口，优先验证 Host 使用的 normal_，随后在相同制品上验证其余接口的连续采样、状态恢复与重设种子。不外推到未显式传入生成器或 NPU 路径。
 
 另在 Python 3.10.12、MindSpore 2.12.0 CPU 上独立运行 #825 的 vmap 用例 12 次，均通过且进程正常退出。该环境与 Jenkins 制品有差异，仍未确认退出异常根因。
+
+## 12 月 29 日 Host CPU 随机接口默认生成器对照
+
+保持 CPU、FP32、8×4 和六个接口不变，去掉 generator 参数。每项在独立进程中运行。PTA 的 normal_、randn、uniform_、exponential_、bernoulli_ 和 rand 均能连续采样两次且结果不同。MS3.0 六项都无法读出结果。异步模式仅报 Unknown Error，normal_ 的异常在读取结果时出现。
+
+开启 mindspore.runtime.launch_blocking() 后，六项均报无法将零元素张量转为标量，normal_ 栈中可见 InplaceNormal。显式生成器路径则在对象类型转换时失败。删除 generator 参数无法绕过 Host 初始化问题，修复验收需同时覆盖显式与默认生成器，分别检查重复设种和跨调用状态推进。
