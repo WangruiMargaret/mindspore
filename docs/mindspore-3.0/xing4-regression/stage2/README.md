@@ -117,3 +117,11 @@ CPU 隔离实验直接调用 Host 行初始化入口。PTA 使用原生实现，
 保持 CPU、FP32、8×4 和六个接口不变，去掉 generator 参数。每项在独立进程中运行。PTA 的 normal_、randn、uniform_、exponential_、bernoulli_ 和 rand 均能连续采样两次且结果不同。MS3.0 六项都无法读出结果。异步模式仅报 Unknown Error，normal_ 的异常在读取结果时出现。
 
 开启 mindspore.runtime.launch_blocking() 后，六项均报无法将零元素张量转为标量，normal_ 栈中可见 InplaceNormal。显式生成器路径则在对象类型转换时失败。删除 generator 参数无法绕过 Host 初始化问题，修复验收需同时覆盖显式与默认生成器，分别检查重复设种和跨调用状态推进。
+
+## 12 月 29 日相关随机算子 PR 覆盖范围
+
+[问题 #1089](https://github.com/mindspore-ai/mindspore/issues/1089) 已记录 CPU Tensor.normal_ 和 uniform_ 的缺口。[PR #1080](https://github.com/mindspore-ai/mindspore/pull/1080) 的 8c5b796e 主要处理随机工厂函数设备路由和 randint 重载，未修改 Host 实际调用的原地 normal_。
+
+按该候选的显式 CPU 分支单独对照 rand 与 randn，未替换运行包或整体验证 PR。两条分支均可返回 FP32 的 8×4 结果，连续调用两次输出不同。但这两条调用未传递显式生成器，生成器状态不变，重设同一种子后均未重现首次输出。PTA 对照的两项均推进状态并成功重现。
+
+因此 Host 仍需独立验收原地写入及生成器状态。仅验证工厂函数可以返回 CPU 张量，不能证明分块初始化与 PTA 对齐。
