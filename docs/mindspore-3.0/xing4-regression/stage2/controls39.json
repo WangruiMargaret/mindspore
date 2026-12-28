@@ -1,0 +1,79 @@
+[
+  {
+    "shape": [
+      1,
+      1
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      3,
+      5
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      1,
+      17
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      8,
+      4
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      4096,
+      64
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      4096,
+      128
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  },
+  {
+    "shape": [
+      4096,
+      256
+    ],
+    "values": 12,
+    "states": 12,
+    "replay": 4,
+    "reseed": 4,
+    "short_rejected": 4
+  }
+]
