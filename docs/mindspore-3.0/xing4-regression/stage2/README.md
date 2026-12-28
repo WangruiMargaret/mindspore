@@ -78,3 +78,11 @@
 [构建 #824](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/824) 中 Python 第 6、8 组通过。UT_CPP 的新增设备分发用例首次读到 GPU，随后 TensorTest 的 ShapeOperations、ChunkOperation 在 CPU 场景请求了 GPU 上下文，创建失败。线程局部运行状态在首次读取时初始化，可能使同一测试线程后续用例沿用旧目标。
 
 [PR #1092](https://github.com/mindspore-ai/mindspore/pull/1092) 已更新至 4c82fa4729e。此次仅调整单测，在独立线程验证两次 CPU 回退、显式 GPU 和切换默认目标后的 GPU 回退。独立编译验证四次选择均符合预期，父线程目标未变，CPU 和 GPU 各告警一次。完整门禁待验证，此调整不涉及之前的 Python 进程退出异常。
+
+## 12 月 29 日 Host 初始化分块边界对照
+
+CPU 隔离实验直接调用 Host 行初始化入口。PTA 使用原生实现，MS3.0 仅在测试进程内替换为外部 ATen 采样实现。以 4096 行为一块，逻辑行数 8195，物理行数 8201，测试宽度 64、128、256 和两个不同的表名。每组覆盖首块、跨块、完整第二块、末尾混合填充和全填充 5 种窗口。
+
+两路线各自 30/30 个局部窗口与整表切片逐字节一致，跨路线 30/30 个窗口摘要一致，尾部填充保持为零。该结果验证隔离实现的行映射，原生 Generator 兼容及八卡训练仍待验证。
+
+设备分发测试隔离修改已进入 [构建 #825](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/825)。
