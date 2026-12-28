@@ -60,3 +60,7 @@
 
 - 使用未包含 #1092 修改的 9ddab0ae2b60 运行包，选用 CPU、Python 3.11，在 20 个独立进程中交替运行上述两项公开用例，每个用例 10 次。20/20 用例通过，20/20 进程正常退出。该实验未复现 Jenkins 的退出异常，不能单凭此结果排除 PR 影响。
 - #818 栈中出现 AnalysisEngine 和 FuncGraphManager 析构、NameSpace 释放及 GIL 获取。ExecEvaluator 在函数体内递减线程计数，函数参数可能稍后才释放。需继续核实退出时序，现有证据不足以直接修改公共析构逻辑。
+
+## 12 月 29 日 AttnRes 门禁通过
+
+[PR #1048](https://github.com/mindspore-ai/mindspore/pull/1048) 的提交 505b075 已通过 [Jenkins #816](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816)。[上次构建 #813](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/813) 的 UT_CPP 异常在同一提交复测时未复现。GitHub 的 CLA、标签检查均已通过，仍待审阅。该结果仅适用于 AttnRes 梯度修复。设备告警 [PR #1092](https://github.com/mindspore-ai/mindspore/pull/1092) 仍需排查退出异常。
