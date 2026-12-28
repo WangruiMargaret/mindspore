@@ -2,6 +2,14 @@
 
 2026-12-28（北京时间） · 5 个配置、6 个启动来源。mHC 的两次运行使用同一份配方，各自独立生成存档。现场 24 层 T1 不在本表内。
 
+## 12 月 29 日晨间汇总
+
+- 5 份配置中 4 份已完成八卡 30 步精度及计时，包含 mHC 的两个来源。重新按配置、卡号、步号配对曲线文件，共 1,200 对。主损失、梯度范数、学习率、MTP 损失和路由辅助损失各 1,200/1,200 一致。AttnRes 使用修复候选，恢复后数值一致，优化器仍有额外零值键。
+- Host EP1 在本轮等待期间未获得八张空闲设备，排队进程已结束，未启动额外整网训练。使用外部采样替代后，CPU 分块初始化对照通过，原生生成器问题仍未解决。后续优先在空闲八卡上验证表初始化和前三步，再决定是否开展完整精度与性能测试。
+- 性能需优先复测 Engram-small 的 PTA 基线，并检查 mHC 和 Engram-small 的第 34、36 步。默认 HCCL 算法和设备告警优化后的整网收益仍待验证。
+- [AttnRes #1048](https://github.com/mindspore-ai/mindspore/pull/1048) 已通过 [#816](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816)，等待审阅。
+- [设备告警 #1092](https://github.com/mindspore-ai/mindspore/pull/1092) 的测试隔离修正已在 #825 通过 UT_CPP。截至北京时间 07:42，[#826](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/826) 的 Python 第 9 组已通过，Ascend 910B 冒烟测试仍在运行。此前 Python 进程退出异常的根因尚未确认。
+
 ## 八卡结果
 
 |配置|30 步精度|第 5 步存档恢复到第 6 步|PTA / MS 平均耗时（ms）|MS 相对吞吐|
