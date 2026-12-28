@@ -53,3 +53,10 @@
 - [对照计数](controls39.json)中，7 种形状各使用 4 个种子，每种组合连续采样 3 次。输出值和采样后状态分别为 84/84 一致。保存第一次采样后的状态再重放、重新设种均为 28/28 一致。当前 ATen 计算出的状态长度为 5056 字节，传入旧式 16 字节缓冲区在小例中被拒绝。状态长度依赖后端及版本，不应硬编码为通用协议。
 - 另用 4096 行、64/128/256 列，2 个种子各采样 2 次。MSAdapter 在 CPU 接收外部生成的 FP32 数据，补 4 行零值并完成参数换入，12/12 个表摘要与 PyTorch 参照一致。
 - 以上仅说明完整状态可重放且接收、换参路径在小例中成立。尚未解决真实 CPU 插件的 Generator 传参和状态生命周期。后续四层 EP1 仅以独立进程替换初始化作故障隔离，不计作原生路径验收。
+
+## 12 月 29 日设备告警 PR 的退出异常复核
+
+[构建 #814](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/814) 的 test_switch_layer_env_eliminate 和 [构建 #818](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/818) 的 test_celllist_with_inconsistent_params 都在 pytest 显示通过后出现异常退出。复测时切换了失败组。
+
+- 使用未包含 #1092 修改的 9ddab0ae2b60 运行包，选用 CPU、Python 3.11，在 20 个独立进程中交替运行上述两项公开用例，每个用例 10 次。20/20 用例通过，20/20 进程正常退出。该实验未复现 Jenkins 的退出异常，不能单凭此结果排除 PR 影响。
+- #818 栈中出现 AnalysisEngine 和 FuncGraphManager 析构、NameSpace 释放及 GIL 获取。ExecEvaluator 在函数体内递减线程计数，函数参数可能稍后才释放。需继续核实退出时序，现有证据不足以直接修改公共析构逻辑。
