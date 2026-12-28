@@ -1,0 +1,124 @@
+{
+  "checkpoint_step": 5,
+  "first_step": 6,
+  "last_step": 30,
+  "ranks": 8,
+  "pt": {
+    "extra_zero_keys_per_rank": 4,
+    "counts": {
+      "loaded": [
+        1280,
+        1280
+      ],
+      "loaded_opt": [
+        14688,
+        14720
+      ],
+      "inputs": [
+        200,
+        200
+      ],
+      "training/foundation_loss": [
+        200,
+        200
+      ],
+      "training/foundation_loss/mtp": [
+        200,
+        200
+      ],
+      "training/router_aux_loss": [
+        200,
+        200
+      ],
+      "training/grad_norm": [
+        200,
+        200
+      ],
+      "training/lr": [
+        200,
+        200
+      ],
+      "bits": [
+        200,
+        200
+      ],
+      "g": [
+        32000,
+        32000
+      ],
+      "w": [
+        32000,
+        32000
+      ],
+      "opt": [
+        29376,
+        29440
+      ]
+    },
+    "strict_match": false,
+    "optimizer_compared_at": [
+      5,
+      6,
+      30
+    ]
+  },
+  "ms": {
+    "extra_zero_keys_per_rank": 4,
+    "counts": {
+      "loaded": [
+        1280,
+        1280
+      ],
+      "loaded_opt": [
+        14688,
+        14720
+      ],
+      "inputs": [
+        200,
+        200
+      ],
+      "training/foundation_loss": [
+        200,
+        200
+      ],
+      "training/foundation_loss/mtp": [
+        200,
+        200
+      ],
+      "training/router_aux_loss": [
+        200,
+        200
+      ],
+      "training/grad_norm": [
+        200,
+        200
+      ],
+      "training/lr": [
+        200,
+        200
+      ],
+      "bits": [
+        200,
+        200
+      ],
+      "g": [
+        32000,
+        32000
+      ],
+      "w": [
+        32000,
+        32000
+      ],
+      "opt": [
+        29376,
+        29440
+      ]
+    },
+    "strict_match": false,
+    "optimizer_compared_at": [
+      5,
+      6,
+      30
+    ]
+  }
+}
