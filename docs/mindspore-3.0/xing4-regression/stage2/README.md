@@ -86,3 +86,11 @@ CPU 隔离实验直接调用 Host 行初始化入口。PTA 使用原生实现，
 两路线各自 30/30 个局部窗口与整表切片逐字节一致，跨路线 30/30 个窗口摘要一致，尾部填充保持为零。该结果验证隔离实现的行映射，原生 Generator 兼容及八卡训练仍待验证。
 
 设备分发测试隔离修改已进入 [构建 #825](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/825)。
+
+## 12 月 29 日设备告警门禁复验与线程退出对照
+
+[构建 #825](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/825) 的代码检查、编译和 UT_CPP 通过。首个失败分支是 UT_Python_Group9，test_celllist_with_inconsistent_params 显示 1 passed 后进程异常退出。与 #818 一样，栈中可见分析线程释放 AnalysisEngine、NameSpace 后尝试获取 GIL，进入线程退出流程。其余阶段随后中断，暂未确认独立故障。
+
+在 CPU 上用 C++17 与 Python 3.11 构造最小线程时序对照。让主线程短暂持有 GIL，工作线程按值持有最后一个共享引用，析构需获取 GIL。若在工作函数内报告完成，100 次均可观察到完成信号早于析构完成。将引用移入内层函数，等其返回后再报告完成，100 次中为 0 次。两组最终均释放 GIL 并回收工作线程。
+
+此实验只证明该时序可能发生，未在同版 Jenkins 环境复现进程崩溃。建议针对静态分析线程单独验证生命周期修正，并覆盖异常退出与并行分支调度，暂不将调度器修改合入设备告警 PR。
