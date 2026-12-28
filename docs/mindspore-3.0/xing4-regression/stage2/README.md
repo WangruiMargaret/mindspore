@@ -64,3 +64,11 @@
 ## 12 月 29 日 AttnRes 门禁通过
 
 [PR #1048](https://github.com/mindspore-ai/mindspore/pull/1048) 的提交 505b075 已通过 [Jenkins #816](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816)。[上次构建 #813](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/813) 的 UT_CPP 异常在同一提交复测时未复现。GitHub 的 CLA、标签检查均已通过，仍待审阅。该结果仅适用于 AttnRes 梯度修复。设备告警 [PR #1092](https://github.com/mindspore-ai/mindspore/pull/1092) 仍需排查退出异常。
+
+## 12 月 29 日 AttnRes 首层状态差异定位
+
+六层 AttnRes、FSDP8、块大小 8。首层进入注意力分支时历史块为空，直接使用当前输入，因此该分支的 projection 和 norm_weight 不参与本次计算。该行为与修复前的大范围梯度缺失分开记录。
+
+- 按路线、卡、步、参数对照梯度及初始权重摘要。PTA 与 MS3.0 各自连续训练 1–30 步的 480/480 项、恢复后 6–30 步的 400/400 项均为梯度不存在且权重保持初值。
+- 检查两路线第 5 步检查点的元数据。首层两个参数均无一、二阶矩键，对照组第 1 层有完整的 4 个键。恢复后首层每卡多出 4 个全零矩，差异出现在恢复阶段。
+- 结论为本配置两路线共有的优化器状态键差异，未观察到训练数值影响。严格键集合对齐仍未通过。后续如调整恢复逻辑，应区分未参与计算的参数和实际丢失的状态，保留对有效参数的完整性检查。
