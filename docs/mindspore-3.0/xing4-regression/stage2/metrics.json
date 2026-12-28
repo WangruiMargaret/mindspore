@@ -1,0 +1,902 @@
+{
+  "129-adamw-bias-off-fsdp8": {
+    "accuracy": {
+      "counts": {
+        "init": [
+          1408,
+          1408
+        ],
+        "layer": [
+          56,
+          56
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "inputs": [
+          240,
+          240
+        ],
+        "training/foundation_loss": [
+          240,
+          240
+        ],
+        "training/foundation_loss/mtp": [
+          240,
+          240
+        ],
+        "training/router_aux_loss": [
+          240,
+          240
+        ],
+        "training/grad_norm": [
+          240,
+          240
+        ],
+        "training/lr": [
+          240,
+          240
+        ],
+        "bits": [
+          240,
+          240
+        ],
+        "g": [
+          42240,
+          42240
+        ],
+        "w": [
+          42240,
+          42240
+        ],
+        "opt": [
+          11264,
+          11264
+        ]
+      },
+      "matched": true
+    },
+    "pt-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          2816,
+          2816
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          2816,
+          2816
+        ]
+      },
+      "matched": true
+    },
+    "ms-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          2816,
+          2816
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          2816,
+          2816
+        ]
+      },
+      "matched": true
+    },
+    "pt": {
+      "device_warnings": 0,
+      "p95_ms": 660.2984596975148,
+      "tokens_per_second": 50314.88313843272,
+      "peak_GiB": 29.76515293121338,
+      "mean_ms": 651.2585930060595
+    },
+    "ms": {
+      "device_warnings": 40428,
+      "p95_ms": 774.0017296746373,
+      "tokens_per_second": 43193.58071721728,
+      "peak_GiB": 29.422799587249756,
+      "mean_ms": 758.6312469560653
+    },
+    "relative_throughput": 0.8584652894527767
+  },
+  "129-mhc-fsdp8": {
+    "accuracy": {
+      "counts": {
+        "init": [
+          1408,
+          1408
+        ],
+        "layer": [
+          56,
+          56
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "inputs": [
+          240,
+          240
+        ],
+        "training/foundation_loss": [
+          240,
+          240
+        ],
+        "training/foundation_loss/mtp": [
+          240,
+          240
+        ],
+        "training/router_aux_loss": [
+          240,
+          240
+        ],
+        "training/grad_norm": [
+          240,
+          240
+        ],
+        "training/lr": [
+          240,
+          240
+        ],
+        "bits": [
+          240,
+          240
+        ],
+        "g": [
+          42240,
+          42240
+        ],
+        "w": [
+          42240,
+          42240
+        ],
+        "opt": [
+          64960,
+          64960
+        ]
+      },
+      "matched": true
+    },
+    "pt-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          16240,
+          16240
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          16240,
+          16240
+        ]
+      },
+      "matched": true
+    },
+    "ms-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          16240,
+          16240
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          16240,
+          16240
+        ]
+      },
+      "matched": true
+    },
+    "pt": {
+      "device_warnings": 0,
+      "p95_ms": 742.0929200015962,
+      "tokens_per_second": 44739.33565648957,
+      "peak_GiB": 27.812069416046143,
+      "mean_ms": 732.4203526756415
+    },
+    "ms": {
+      "device_warnings": 76668,
+      "p95_ms": 1041.000729892403,
+      "tokens_per_second": 38381.829278251666,
+      "peak_GiB": 27.469078063964844,
+      "mean_ms": 853.7373183139911
+    },
+    "relative_throughput": 0.8578989543552659
+  },
+  "201-mhc-fsdp8": {
+    "accuracy": {
+      "counts": {
+        "init": [
+          1408,
+          1408
+        ],
+        "layer": [
+          56,
+          56
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "inputs": [
+          240,
+          240
+        ],
+        "training/foundation_loss": [
+          240,
+          240
+        ],
+        "training/foundation_loss/mtp": [
+          240,
+          240
+        ],
+        "training/router_aux_loss": [
+          240,
+          240
+        ],
+        "training/grad_norm": [
+          240,
+          240
+        ],
+        "training/lr": [
+          240,
+          240
+        ],
+        "bits": [
+          240,
+          240
+        ],
+        "g": [
+          42240,
+          42240
+        ],
+        "w": [
+          42240,
+          42240
+        ],
+        "opt": [
+          64960,
+          64960
+        ]
+      },
+      "matched": true
+    },
+    "pt-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          16240,
+          16240
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          16240,
+          16240
+        ]
+      },
+      "matched": true
+    },
+    "ms-resume": {
+      "counts": {
+        "loaded": [
+          1408,
+          1408
+        ],
+        "loaded_opt": [
+          16240,
+          16240
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1408,
+          1408
+        ],
+        "w": [
+          1408,
+          1408
+        ],
+        "opt": [
+          16240,
+          16240
+        ]
+      },
+      "matched": true
+    },
+    "pt": {
+      "device_warnings": 0,
+      "p95_ms": 735.9127197414637,
+      "tokens_per_second": 45147.17563136357,
+      "peak_GiB": 27.812069416046143,
+      "mean_ms": 725.8039853380373
+    },
+    "ms": {
+      "device_warnings": 76668,
+      "p95_ms": 1088.6378297582269,
+      "tokens_per_second": 37598.360538581335,
+      "peak_GiB": 27.469078063964844,
+      "mean_ms": 871.5273626459141
+    },
+    "relative_throughput": 0.832795407747764
+  },
+  "129-engram-small-fsdp8": {
+    "accuracy": {
+      "counts": {
+        "init": [
+          1472,
+          1472
+        ],
+        "layer": [
+          56,
+          56
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "inputs": [
+          240,
+          240
+        ],
+        "training/foundation_loss": [
+          240,
+          240
+        ],
+        "training/foundation_loss/mtp": [
+          240,
+          240
+        ],
+        "training/router_aux_loss": [
+          240,
+          240
+        ],
+        "training/grad_norm": [
+          240,
+          240
+        ],
+        "training/lr": [
+          240,
+          240
+        ],
+        "bits": [
+          240,
+          240
+        ],
+        "g": [
+          44160,
+          44160
+        ],
+        "w": [
+          44160,
+          44160
+        ],
+        "opt": [
+          67776,
+          67776
+        ]
+      },
+      "matched": true
+    },
+    "pt-resume": {
+      "counts": {
+        "loaded": [
+          1472,
+          1472
+        ],
+        "loaded_opt": [
+          16944,
+          16944
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1472,
+          1472
+        ],
+        "w": [
+          1472,
+          1472
+        ],
+        "opt": [
+          16944,
+          16944
+        ]
+      },
+      "matched": true
+    },
+    "ms-resume": {
+      "counts": {
+        "loaded": [
+          1472,
+          1472
+        ],
+        "loaded_opt": [
+          16944,
+          16944
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1472,
+          1472
+        ],
+        "w": [
+          1472,
+          1472
+        ],
+        "opt": [
+          16944,
+          16944
+        ]
+      },
+      "matched": true
+    },
+    "pt": {
+      "device_warnings": 0,
+      "p95_ms": 806.5354400314391,
+      "tokens_per_second": 37365.3612073488,
+      "peak_GiB": 29.394195556640625,
+      "mean_ms": 876.9619492813945
+    },
+    "ms": {
+      "device_warnings": 83708,
+      "p95_ms": 1186.3981899805367,
+      "tokens_per_second": 33610.98218840554,
+      "peak_GiB": 28.895017623901367,
+      "mean_ms": 974.9194419942796
+    },
+    "relative_throughput": 0.8995224748903307
+  },
+  "129-attnres-fsdp8": {
+    "accuracy": {
+      "counts": {
+        "init": [
+          1280,
+          1280
+        ],
+        "layer": [
+          56,
+          56
+        ],
+        "raw": [
+          8,
+          8
+        ],
+        "inputs": [
+          240,
+          240
+        ],
+        "training/foundation_loss": [
+          240,
+          240
+        ],
+        "training/foundation_loss/mtp": [
+          240,
+          240
+        ],
+        "training/router_aux_loss": [
+          240,
+          240
+        ],
+        "training/grad_norm": [
+          240,
+          240
+        ],
+        "training/lr": [
+          240,
+          240
+        ],
+        "bits": [
+          240,
+          240
+        ],
+        "g": [
+          38400,
+          38400
+        ],
+        "w": [
+          38400,
+          38400
+        ],
+        "opt": [
+          58752,
+          58752
+        ]
+      },
+      "matched": true
+    },
+    "pt-resume": {
+      "counts": {
+        "loaded": [
+          1280,
+          1280
+        ],
+        "loaded_opt": [
+          14688,
+          14720
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1280,
+          1280
+        ],
+        "w": [
+          1280,
+          1280
+        ],
+        "opt": [
+          14688,
+          14720
+        ]
+      },
+      "matched": false
+    },
+    "ms-resume": {
+      "counts": {
+        "loaded": [
+          1280,
+          1280
+        ],
+        "loaded_opt": [
+          14688,
+          14720
+        ],
+        "inputs": [
+          8,
+          8
+        ],
+        "training/foundation_loss": [
+          8,
+          8
+        ],
+        "training/foundation_loss/mtp": [
+          8,
+          8
+        ],
+        "training/router_aux_loss": [
+          8,
+          8
+        ],
+        "training/grad_norm": [
+          8,
+          8
+        ],
+        "training/lr": [
+          8,
+          8
+        ],
+        "bits": [
+          8,
+          8
+        ],
+        "g": [
+          1280,
+          1280
+        ],
+        "w": [
+          1280,
+          1280
+        ],
+        "opt": [
+          14688,
+          14720
+        ]
+      },
+      "matched": false
+    },
+    "pt": {
+      "device_warnings": 0,
+      "p95_ms": 693.5599897988141,
+      "tokens_per_second": 47988.996480663736,
+      "peak_GiB": 26.62966012954712,
+      "mean_ms": 682.8231970469158
+    },
+    "ms": {
+      "device_warnings": 74774,
+      "p95_ms": 832.4209600687027,
+      "tokens_per_second": 41878.66508978181,
+      "peak_GiB": 26.375582695007324,
+      "mean_ms": 782.4509193344663
+    },
+    "relative_throughput": 0.8726722407428551
+  }
+}

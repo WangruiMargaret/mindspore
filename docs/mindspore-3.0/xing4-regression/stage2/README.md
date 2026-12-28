@@ -1,0 +1,30 @@
+# Xing4 双框架专项二回归
+
+2026-12-28（北京时间） · 5 个配置、6 个启动来源。mHC 的两次运行使用同一份配方，各自独立生成存档。现场 24 层 T1 不在本表内。
+
+## 八卡结果
+
+|配置|30 步精度|第 5 步存档恢复到第 6 步|PTA / MS 平均耗时（ms）|MS 相对吞吐|
+|---|---|---|---:|---:|
+|AdamW bias-off|通过|通过|651.26 / 758.63|85.85%|
+|mHC 129|通过|通过|732.42 / 853.74|85.79%|
+|mHC 201|通过|通过|725.80 / 871.53|83.28%|
+|Engram-small|通过|通过|876.96 / 974.92|89.95%|
+|AttnRes 修复候选|通过|数值通过，状态键集合有差异|682.82 / 782.45|87.27%|
+|四层 Host EP1|CPU 初始化阻塞|未测|—|—|
+
+[汇总与计数](metrics.json) · [四组逐步数据](curves.csv) · [AttnRes 逐步数据](attn34.csv) · [四组曲线](report.html) · [AttnRes 曲线](AttnRes.html)。HTML 下载后可离线打开。
+
+## 复测条件
+
+- Ascend 950DT × 8，CANN 9.2.1，PyTorch 2.7.1，MindSpore 运行包 9ddab0ae2b60，对照 next_gen df4f403d180e，两者差异仅测试。HP ff1a4ab0dcd9 加运行环境兼容修改。使用 Wiki 样本，确定性训练，HCCL AllGather 和 ReduceScatter 指定 Mesh。
+- 六层 FSDP8，序列长度 4096，微批量 1，全局批量 8。先比较 30 步输入、损失、梯度范数、梯度和更新后权重，再分别从各自第 5 步存档启动新进程，对照连续训练第 6 步。性能独立预热 10 步，正式计时 30 步，每步取八卡最大值，按 32768 tokens/步计算。单次实测不用于归因。
+- AttnRes 对应 129/attnres/fsdp8，抽取第 0、1、2、3、4、11 层。AscendC，块大小 8，Muon，QK Clip 阈值 100。使用 #1048 初版独立编译的绑定。首步每卡原先缺少 138 项参数梯度，修复后与参照一致。30 步梯度、更新后权重各 38,400 项一致。
+- AttnRes 两路线恢复时各增加 32 项零值状态，属于第 0 层残差投影和归一化参数的一、二阶矩。公共状态全部一致。第 6 步各自 1,280 项梯度、1,280 项权重与连续训练一致。保留严格比对差异，继续对照至第 30 步。
+
+## 缺陷跟踪
+
+- [#1046](https://github.com/mindspore-ai/mindspore/issues/1046) / [#1048](https://github.com/mindspore-ai/mindspore/pull/1048) 训练路径接入原生反向。505b075 将圈复杂度从 20 降至 14，单卡梯度对照通过。[构建 #813](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/813) 代码检查通过，UT_CPP 发生段错误，尚未确认关联性。
+- [#1091](https://github.com/mindspore-ai/mindspore/issues/1091) / [#1092](https://github.com/mindspore-ai/mindspore/pull/1092) 默认设备告警。两线程各 100 轮，两个回退调用加一个显式设备调用。独立编译前后设备选择均为 600/600，告警由 400 条降至 2 条，整网吞吐影响尚未测量。
+- Host EP1 在 CPU 插件启用时，显式 Generator 的 normal_ 和 randn 首次读回报 object:generator。模拟插件按五参数检查，实际插件仍按 seed 与 offset 两项读取。需要验证连续采样、状态重放和重新设种。
+- 默认通信算法与 Mesh 仍需单变量复验。上述结果不代表默认算法已修复。
