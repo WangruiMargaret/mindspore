@@ -29,4 +29,5 @@
 "S2-04c","Host EP1","normal_ 采样末位差异","standard deviation|0.02","P2 · 待定位","见回归总台账","追踪标量精度传递及舍入，保持原精度标准"
 "S2-05","设备分发","默认设备重复告警 NET-03","No input device found","已合入","MS #1092","只关闭重复告警，提速收益转 S2-06"
 "S2-06","整网性能","吞吐比 83.28%～89.95%","throughput|step_time","P1 · 待复测","见回归总台账","锁定版本、输入和卡组，先复测 PTA，再采集慢步和告警优化前后耗时"
-"A03-03","KDA 上下文并行","首次状态交换前缺少三个接口","Native KDA state CP requires|pre_process_fwd_kernel_merged|pre_process_bwd_kernel_merged|merge_fwd_bwd_kernel","八卡8/8复现，接口已核实","MS #1124","分别检查原生 PTA 和 MSAdapter 的 fla_npu.ops.ascendc，只有普通 KDA 入口不足以运行状态并行。"
+"A03-03","KDA 上下文并行","首次状态交换前缺少三个接口","Native KDA state CP requires|pre_process_fwd_kernel_merged|pre_process_bwd_kernel_merged|merge_fwd_bwd_kernel","单卡4组一致，7/7通过，八卡越过接口检查","MS #1124 / #1133","分别检查原生 PTA 和 MSAdapter 的 fla_npu.ops.ascendc，若接口存在但符号缺失，核对 FLA 包路径。"
+"A03-04","EP 分发","不均匀分片列表交换缺少进程组方法","ProcessGroup.*has no attribute.*alltoall|_EPAllToAllUneven","MS 8/8复现，复验中","MS #1064 / #1099","检查 ProcessGroup.alltoall 和 AllToAllOptions.asyncOp，区分列表式与单张量接口。"

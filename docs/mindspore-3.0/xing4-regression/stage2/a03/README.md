@@ -126,3 +126,29 @@ for name in ("chunk_kda_fwd_prepare", "pre_process_fwd_kernel_merged",
              "pre_process_bwd_kernel_merged", "merge_fwd_bwd_kernel"):
     print(name, callable(getattr(ascendc, name, None)))
 ```
+
+### KDA 修复与环境检查
+
+[PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133) 基于 next_gen 8303f6f67083，提交 9016f029c58b，接入前向摘要、反向摘要和双向状态合并。A5 26.10.0 环境需同时保留 FLA 和 mHC 算子包。
+
+|现象|核查与处理|
+|---|---|
+|导入后没有三个接口|核对 MSAdapter 导出及编译后的扩展是否一同更新。仅更新 Python 文件不够。|
+|接口存在，报 aclnnPreProcessFwdKernelMergedGetWorkspaceSize is not available|本轮只配置了 mHC 算子包，导致 6 个计算用例失败，参数校验通过。将 fla_npu_transformer 目录加入 ASCEND_CUSTOM_OPP_PATH，op_api/lib 加入 LD_LIBRARY_PATH，保留其他包，重启进程后复测。该环境问题不另算产品缺陷。|
+|单卡结果与整网边界|固定输入比对前向、反向和两个方向的合并，4 组最大绝对误差均为 0。独立运行非零偏移、合并方向、布局、写回与异常参数等 7 个用例全部通过。八卡已越过原接口检查，尚无整网反向和 30 步精度结论。|
+
+## A03-04 · EP 不均匀分发缺少列表式 all_to_all 实现
+
+- 配置为 129/adamw-bias-off/joint，TP2、CP2、EP2、FSDP4，启用序列并行与损失并行。从各自 BASE01 第 5 步存档恢复，沿用 Mesh 和前述三项处理。
+- PTA 8/8 完成第 6 步。MS 8/8 在 _EPAllToAllUneven.forward 调用分片列表交换时报错，提示 ProcessGroup 没有 alltoall。alltoall_base 存在不能证明列表接口可用。
+- 归属为 MSAdapter c10d。[Issue #1064](https://github.com/mindspore-ai/mindspore/issues/1064) 和 [PR #1099](https://github.com/mindspore-ai/mindspore/pull/1099) 已覆盖，#1058、#1070 已关闭。复用 #1099 的 69e6dd502899 三个实现文件的差异，未重复提单，也未计入本次新增 PR。
+- 最小检查在两个独立 MS 进程中分别对修复前后环境执行以下代码。前者输出 True、False、None，后者为 True、True、True。此检查仅验证 API 可用性，仍需真实多卡通信核验。
+
+```python
+import mindspore.msadapter
+from torch.distributed.distributed_c10d import AllToAllOptions, ProcessGroup, all_to_all
+print(callable(all_to_all), callable(getattr(ProcessGroup, "alltoall", None)),
+      getattr(AllToAllOptions(), "asyncOp", None))
+```
+
+- B01 先验证 TP，B02 先检查 KDA 的状态并行开关和 FLA 包。只有进入列表式 EP 分发才关联 A03-04，不能直接判定其他配置失败。
