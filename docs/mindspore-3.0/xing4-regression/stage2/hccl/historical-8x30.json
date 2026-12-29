@@ -1,0 +1,33 @@
+{
+  "normalization": "dtype namespace and raw file offsets only",
+  "reference": "previous PTA 30-step run",
+  "devices": 8,
+  "steps": 30,
+  "rank_steps": 240,
+  "pta_algorithm": "Mesh",
+  "ms_algorithm": "default with local table",
+  "input_file_manifest_match": true,
+  "inputs": 240,
+  "metrics": {
+    "training/foundation_loss": [
+      240,
+      0
+    ],
+    "training/foundation_loss/mtp": [
+      240,
+      0
+    ],
+    "training/router_aux_loss": [
+      240,
+      0
+    ],
+    "training/grad_norm": [
+      240,
+      0
+    ],
+    "training/lr": [
+      240,
+      0
+    ]
+  }
+}

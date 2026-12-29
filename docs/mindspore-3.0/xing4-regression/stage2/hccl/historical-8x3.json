@@ -1,0 +1,28 @@
+{
+  "normalization": "dtype namespace and raw file offsets only",
+  "pta_algorithm": "Mesh",
+  "ms_algorithm": "default with local table",
+  "inputs": 24,
+  "metrics": {
+    "training/foundation_loss": [
+      24,
+      0
+    ],
+    "training/foundation_loss/mtp": [
+      24,
+      0
+    ],
+    "training/router_aux_loss": [
+      24,
+      0
+    ],
+    "training/grad_norm": [
+      24,
+      0
+    ],
+    "training/lr": [
+      24,
+      0
+    ]
+  }
+}

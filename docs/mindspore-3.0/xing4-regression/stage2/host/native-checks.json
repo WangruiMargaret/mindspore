@@ -1,0 +1,195 @@
+{
+  "pr": "https://github.com/mindspore-ai/mindspore/pull/1102",
+  "commit": "8ab5a7cee039a3e597043fab78abd113c5ab89c1",
+  "artifacts": {
+    "src/output/mindspore-3.0.0b0-cp311-cp311-linux_aarch64.whl": "a5ba4a7dedfc5079333532ecd2e75b9382d128ac5f47ddcc55b284dfe0506245",
+    "plugin/libms_op_plugin.so": "bc5f09e89130b07defeea29ecf594cb47c43dc64e448e96c8bb80a9ed70cb8d3",
+    "runtime/mindspore/lib/libmindspore_core.so": "0240c3a4e19a8fdb4c54467ee6db89ea5e3be485c26add2868c7ab0a8cd1d67f",
+    "runtime/mindspore/msadapter/_tensor.py": "01d64db8892aec65cd6de025ecb6db50c942c2afff7e7cdc62047774eb84e448"
+  },
+  "pytest": "5 passed in 1.84s",
+  "shapes": {
+    "1x1": {
+      "draws": 12,
+      "matched": 6,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "3x5": {
+      "draws": 12,
+      "matched": 1,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "1x17": {
+      "draws": 12,
+      "matched": 12,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "8x4": {
+      "draws": 12,
+      "matched": 12,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "4096x64": {
+      "draws": 12,
+      "matched": 12,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "4096x128": {
+      "draws": 12,
+      "matched": 12,
+      "restores": 4,
+      "reseeds": 4
+    },
+    "4096x256": {
+      "draws": 12,
+      "matched": 12,
+      "restores": 4,
+      "reseeds": 4
+    }
+  },
+  "fp32_std_probe": {
+    "1": {
+      "standard": {
+        "total": 12,
+        "different": 6,
+        "max_abs": 1.862645149230957e-09
+      },
+      "rounded_pt": {
+        "total": 12,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 12,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "2": {
+      "standard": {
+        "total": 24,
+        "different": 10,
+        "max_abs": 1.862645149230957e-09
+      },
+      "rounded_pt": {
+        "total": 24,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 24,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "7": {
+      "standard": {
+        "total": 84,
+        "different": 24,
+        "max_abs": 3.725290298461914e-09
+      },
+      "rounded_pt": {
+        "total": 84,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 84,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "15": {
+      "standard": {
+        "total": 180,
+        "different": 53,
+        "max_abs": 3.725290298461914e-09
+      },
+      "rounded_pt": {
+        "total": 180,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 180,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "16": {
+      "standard": {
+        "total": 192,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "rounded_pt": {
+        "total": 192,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 192,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "17": {
+      "standard": {
+        "total": 204,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "rounded_pt": {
+        "total": 204,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 204,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "31": {
+      "standard": {
+        "total": 372,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "rounded_pt": {
+        "total": 372,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 372,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    },
+    "32": {
+      "standard": {
+        "total": 384,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "rounded_pt": {
+        "total": 384,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "binary_exact": {
+        "total": 384,
+        "different": 0,
+        "max_abs": 0.0
+      }
+    }
+  },
+  "pt_rounded_std": 0.019999999552965164,
+  "binary_exact_std": 0.03125
+}

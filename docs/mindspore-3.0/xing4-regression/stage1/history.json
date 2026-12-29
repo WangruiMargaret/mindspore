@@ -1,0 +1,1591 @@
+{
+  "baseline": "df4f403d180e",
+  "runtime": "9ddab0ae2b60",
+  "records": [
+    {
+      "id": "A01",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少OpOverloadPacket类型（_ops已存在）",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A02",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 foreach 类型清单模块",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A03",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 _C._FunctionBase 类型",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A04",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 FunctionCtx 注解入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A05",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 FakeTensor 识别入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A06",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 MoE token 排序入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A07",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少 MoE token 还原入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A08",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Attention不接受 softmax_layout 参数",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A09",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "_make_subclass 构造参数不兼容",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "A10",
+      "status": "复现",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "distributed.nn 未显式绑定 rpc 模块",
+      "result": "torch.distributed.nn.rpc 模块不可导入。",
+      "next": "确认 HP 是否需 RPC，支持时补齐导出及行为测试，否则仅在使用时导入。"
+    },
+    {
+      "id": "B01",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "重复初始化重置梯度标志",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "B02",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "Parameter包装丢失DTensor类型",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "B03",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "共享Parameter被重复转换",
+      "result": "同一 Parameter 两个别名在 hp.distribute_module 后身份或唯一计数断言失败，两个 rank 一致。",
+      "next": "按源参数身份缓存转换结果，补测兄弟模块、共享梯度与单次更新。"
+    },
+    {
+      "id": "B04",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "meta设备语义（启智最小创建已通过，实体化待验）",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "B05",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Module.to忽略device，参数留在CPU",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "C01",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "自然调用未进入HP分发",
+      "result": "双卡 DTensor 加法报 add(Tensor, Tensor, int) 签名错误。",
+      "next": "检查 alpha 是否应转为关键字参数，比较普通 Tensor 和 DTensor 分发。"
+    },
+    {
+      "id": "C02",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "chunk多输出丢失布局",
+      "result": "chunk 在两个 rank 均返回普通 Tensor，placements 为 None。",
+      "next": "检查 HP 策略注册和 Adapter 自然分发，验证全局形状、布局及梯度。"
+    },
+    {
+      "id": "C03",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "融合SwiGLU缺少HP布局策略",
+      "result": "npu_swiglu 在两个 rank 均返回普通 Tensor，placements 为 None。",
+      "next": "检查 HP 策略注册和 Adapter 自然分发，验证全局形状、布局及梯度。"
+    },
+    {
+      "id": "C04",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Attention统计量布局与消费语义不符",
+      "result": "TND (4,2,128) 两路线均返回 4 张量、3 整数；两个统计量均为 (4,2,8)。未验证 HP 的布局消费。",
+      "next": "对照 pt-arity.log，检查 DTensor 策略与 QK Clip 消费。"
+    },
+    {
+      "id": "C05",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "MLA interleaved RoPE缺少unflatten布局策略",
+      "result": "unflatten 在两个 rank 均返回普通 Tensor，placements 为 None。",
+      "next": "检查 HP 策略注册和 Adapter 自然分发，验证全局形状、布局及梯度。"
+    },
+    {
+      "id": "C06",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Attention三输出与HP四布局不符",
+      "result": "TND (4,2,128) 两路线均返回 4 张量、3 整数；两个统计量均为 (4,2,8)。未验证 HP 的布局消费。",
+      "next": "对照 pt-arity.log，检查 DTensor 策略与 QK Clip 消费。"
+    },
+    {
+      "id": "C07",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "mHC / 优化器",
+      "problem": "mHC amax缺少HP布局策略",
+      "result": "amax 在两个 rank 均返回普通 Tensor，placements 为 None。",
+      "next": "检查 HP 策略注册和 Adapter 自然分发，验证全局形状、布局及梯度。"
+    },
+    {
+      "id": "D01",
+      "status": "局部证据",
+      "category": "求导与更新",
+      "scenario": "公共 / 待映射",
+      "problem": "Function的ctx调用风格被误判",
+      "result": "带 ctx 的自定义平方反向得到 4。",
+      "next": "补测 setup_context 分离式协议。"
+    },
+    {
+      "id": "D02",
+      "status": "待核实",
+      "category": "求导与更新",
+      "scenario": "公共 / 待映射",
+      "problem": "子类隐式反向种子报user_data为空",
+      "result": "原问题依赖实验包装器，当前 HP 未证明走同一分支。",
+      "next": "核对包装器是否仍在支持范围。"
+    },
+    {
+      "id": "D03",
+      "status": "局部证据",
+      "category": "求导与更新",
+      "scenario": "mHC / 优化器",
+      "problem": "融合AdamW漏更新及更新进入反向图",
+      "result": "两参数均更新。显式开启求导时第 2 次反向仍报 AdamW bprop 缺失；no_grad 对照完成两轮。",
+      "next": "区分函数与 Optimizer.step 的求导边界，关联待审11、12。"
+    },
+    {
+      "id": "D04",
+      "status": "小例通过",
+      "category": "求导与更新",
+      "scenario": "公共 / 待映射",
+      "problem": "普通AdamW未正确处理grad=None",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "D05",
+      "status": "复现",
+      "category": "求导与更新",
+      "scenario": "公共 / 待映射",
+      "problem": "Ascend原地/out返回对象身份不一致",
+      "result": "add_、mul_ 均不返回原对象，值为 [4,6]；add(out=a) 同样身份不一致。",
+      "next": "返回原包装对象并保留别名及版本计数，见 extra.log 的 out 对照。"
+    },
+    {
+      "id": "D06",
+      "status": "验证受阻",
+      "category": "求导与更新",
+      "scenario": "公共 / 待映射",
+      "problem": "SGD兼容性：Ascend None梯度及CPU历史子项",
+      "result": "单参数 SGD 也失败，无法归因为 grad=None。",
+      "next": "先解决 E03，再比较全梯度和部分空梯度。"
+    },
+    {
+      "id": "E01",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "mHC / 优化器",
+      "problem": "mHC原生绑定与当前CANN尺寸限制",
+      "result": "mHC Pre/Sinkhorn 及 Post 相关契约测试通过，未复测现场 cMHC 的全部尺寸与训练绑定。",
+      "next": "结合 supp.log 补查现场导出与融合分支。"
+    },
+    {
+      "id": "E02",
+      "status": "验证受阻",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "KDA原生接口、format与数值验收缺口",
+      "result": "KDA prepare/finalize 上游套件统一跳过；Stream 和格式入口仍有缺口。",
+      "next": "获得匹配的 FLA NPU wheel 后补测，关联待审02、03。"
+    },
+    {
+      "id": "E03",
+      "status": "复现",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "Ascend SGD内核或执行引擎不匹配",
+      "result": "SGD 单参数显式 NPU 梯度也失败，本轮为设备地址类型错误，与历史 SGD3 内核错误不同。",
+      "next": "核对参数、梯度、状态及标量所在设备，定位首次错误，不能直接沿用旧根因。"
+    },
+    {
+      "id": "F01",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "依赖、版本与设备环境尚未闭包",
+      "result": "已加载新机 ng 运行包并执行 HP、NPU 及第三方小例，不能代表所有网络依赖。",
+      "next": "记录各配置所需额外依赖。"
+    },
+    {
+      "id": "F02",
+      "status": "待整网",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "38实跑配方与真实入口验收",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "F03",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "输入标签、CE精度与多项loss聚合契约",
+      "result": "标量 new_zeros(()) 返回 0，未核对完整 CE 汇总。",
+      "next": "对照标签、有效 token 数和多项损失。"
+    },
+    {
+      "id": "F04",
+      "status": "待整网",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "双／四rank微型FSDP梯度与更新通过；完整8卡配置待验收",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "F05",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "重计算装饰器缺失阻塞正常导入；SAC协议未验收",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "F06",
+      "status": "待整网",
+      "category": "接口与运行时",
+      "scenario": "Host Engram",
+      "problem": "Host Engram访问与恢复链路未验收",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "F07",
+      "status": "待整网",
+      "category": "保存与恢复",
+      "scenario": "公共 / 待映射",
+      "problem": "Checkpoint、规模、长稳与收敛验收",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "A11",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "EP导入链缺少 torch._check 检查入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "A12",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Tensor缺少clamp_min方法（含原A18模型计数场景）",
+      "result": "显式 npu 的浮点与整型 clamp_min 均正确。未指定设备时出现 ClampMin kernel 创建失败。",
+      "next": "对照 mscheck.log，先记录输入实际设备和默认设备，再检查后端选择。"
+    },
+    {
+      "id": "A13",
+      "status": "局部证据",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "HP topk策略不接收sorted关键字",
+      "result": "HP 私有归一化函数拒绝 sorted=False，双卡公开 topk 调用能返回 Shard(0) 对象。",
+      "next": "核对公开入口是否保留排序语义，再决定是否调整私有签名。"
+    },
+    {
+      "id": "C08",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "topk返回普通元组，缺少values/indices字段",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "A14",
+      "status": "复现",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "HP辅助loss的new_zeros调用未传shape tuple",
+      "result": "普通 Tensor 可用，DTensor.new_zeros(2,3) 报位置参数错误，传 (2,3) 元组可用。",
+      "next": "调用方传单一尺寸元组，在真实辅助损失路径验证。"
+    },
+    {
+      "id": "A15",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "旧版缺入口；启智grad_and_value返回/嵌套语义不兼容",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "A16",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "虚拟Torch分发元数据缺少read_text",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "B06",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Parameter与源Tensor求导状态和生命周期耦合",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "E04",
+      "status": "复现",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "MoE反排列的概率梯度dtype推导错误",
+      "result": "BF16 token 与 FP32 概率反向报 EZ0021，grad_scales 为 BF16，scales 为 FP32。",
+      "next": "按概率输入 dtype 推导并分配概率梯度，补测同型和混合精度。"
+    },
+    {
+      "id": "A17",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "真实模型HF mask缺少torch.diff",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "E05",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "DSA原生后端入口不兼容",
+      "result": "Lightning Indexer 和稀疏 Attention 梯度相关测试通过。",
+      "next": "继续核对 DSA 原类、V2 真实绑定和完整梯度。"
+    },
+    {
+      "id": "环境01",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "同版CANN的te/tbe Python组件在原环境缺失",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审02",
+      "status": "复现",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "KDA ctypes读取Torch式Stream.npu_stream",
+      "result": "当前流缺少 npu_stream 属性。",
+      "next": "确认流句柄接口和生命周期后再接入 KDA。"
+    },
+    {
+      "id": "待审03",
+      "status": "复现",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "启智torch_npu代理缺get_npu_format",
+      "result": "torch_npu 代理缺 get_npu_format，实际读取失败。",
+      "next": "补齐真实格式查询，避免返回固定格式。"
+    },
+    {
+      "id": "待审04",
+      "status": "验证受阻",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "KDA反向finalize只有不可用Stable ABI路径",
+      "result": "KDA prepare/finalize 上游套件统一跳过；Stream 和格式入口仍有缺口。",
+      "next": "获得匹配的 FLA NPU wheel 后补测，关联待审02、03。"
+    },
+    {
+      "id": "待审05",
+      "status": "入口可用",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "KDA末尾aten.sigmoid_backward.default占位",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审06",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "DSA索引器CANN V2与MS旧入口不一致",
+      "result": "Lightning Indexer 和稀疏 Attention 梯度相关测试通过。",
+      "next": "继续核对 DSA 原类、V2 真实绑定和完整梯度。"
+    },
+    {
+      "id": "待审07",
+      "status": "入口可用",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "启智代理缺npu_sparse_flash_attention导出",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审08",
+      "status": "入口可用",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "启智代理缺融合KL算子导出",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审09",
+      "status": "待核实",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "融合KL执行器缓存复用时第二次调用退出139",
+      "result": "缺少与历史缓存容量和重复调用条件完全一致的 KL 输入。",
+      "next": "用隔离进程复测容量 0/1 各两次，记录进程退出码和梯度。"
+    },
+    {
+      "id": "待审10",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "未启用P2P也在退出清理时导入缺失export",
+      "result": "msadapter.export 仍缺失，尚未复现训练退出时的 P2P 清理调用。",
+      "next": "在 PP=1 时避免拉起未使用的 P2P 路径。"
+    },
+    {
+      "id": "待审11",
+      "status": "小例通过",
+      "category": "专用算子与模块",
+      "scenario": "mHC / 优化器",
+      "problem": "启智融合AdamW只转发首参数",
+      "result": "两参数、两步 no_grad 融合 AdamW 均更新，首步两组一阶矩分别为 0.1 和 0.2。",
+      "next": "扩大参数组数量，验证各参数与状态逐项匹配。"
+    },
+    {
+      "id": "待审12",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "mHC / 优化器",
+      "problem": "更新算子进入反向图导致二次backward失败",
+      "result": "开启求导的函数级正例报错，关闭求导通过。普通 AdamW 两步通过。",
+      "next": "核对 HP 正式 step 是否启用 no_grad，不将主动开启求导当作整网失败。"
+    },
+    {
+      "id": "待审13",
+      "status": "入口可用",
+      "category": "专用算子与模块",
+      "scenario": "mHC / 优化器",
+      "problem": "原Muon首次更新缺foreach接口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审14",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "AttnRes",
+      "problem": "AttnRes ascendc缺前后向训练导出",
+      "result": "AttnRes 前反向接口测试通过，尚无全网络数值结论。",
+      "next": "用同输入在真实网络比对跨层梯度。"
+    },
+    {
+      "id": "待审15",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "Host Engram",
+      "problem": "原Host meta FP32表构造断言失败",
+      "result": "meta Parameter 构造保留 meta 标记，未构造真实 Host 表。",
+      "next": "补测 HostEngramTable 的 FP32 及实体化。"
+    },
+    {
+      "id": "待审16",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "Host Engram",
+      "problem": "Host CPU表驻留及反向行梯度设备不兼容",
+      "result": "CPU Embedding 稀疏梯度对照中路线 2 输出稠密梯度，SparseAdam 拒绝；未覆盖真实 HostRowsFn。",
+      "next": "对照 ptcheck.log，区分通用 Embedding 与自定义稀疏梯度路径。"
+    },
+    {
+      "id": "待审17",
+      "status": "入口可用",
+      "category": "专用算子与模块",
+      "scenario": "Host Engram",
+      "problem": "Host稀疏梯度汇总缺sparse_coo_tensor",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "待审18",
+      "status": "历史排除",
+      "category": "专用算子与模块",
+      "scenario": "公共 / 待映射",
+      "problem": "KDA A_log零梯度：旧探针输入抵消，缺陷疑点撤回",
+      "result": "历史用例输入抵消，原缺陷疑点撤回。",
+      "next": "保留原证据，不计缺陷。"
+    },
+    {
+      "id": "待审19",
+      "status": "局部证据",
+      "category": "专用算子与模块",
+      "scenario": "Host Engram",
+      "problem": "真实HostState构建缺SparseAdam",
+      "result": "CPU Embedding 稀疏梯度对照中路线 2 输出稠密梯度，SparseAdam 拒绝；未覆盖真实 HostRowsFn。",
+      "next": "对照 ptcheck.log，区分通用 Embedding 与自定义稀疏梯度路径。"
+    },
+    {
+      "id": "N01",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP依赖导入缺_logging.warning_once",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N02",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP导入期缺FX副作用注册入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N03",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "HF导入返回注解缺cuda.StreamContext",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N04",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "HF导入返回注解缺cuda.graph",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N05",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "HF设备查询缺accelerator.current_accelerator",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N06",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "HF可选MPS探测缺backends.mps",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N07",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "linalg显式out返回对象身份不一致",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N08",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP首次前向缺torch._dynamo.disable",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N09",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP参数聚合前缺版本计数保护入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N10",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP反向缺ImperativeEngine.queue_callback",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N11",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "反向hook内移除自身导致段错误",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N12",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "as_strided返回拷贝导致下一步前向使用旧权重",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N13",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP AVG整数值与原生reduce_scatter字符串参数不匹配",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N14",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "Module.state_dict强制cpu导致HP DTensor分片布局丢失",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N15",
+      "status": "局部证据",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "FSDP AdamW状态缺布局，checkpoint跨rank恢复错值",
+      "result": "双卡手动赋值的 DTensor 梯度及 AdamW 一二阶矩保留布局，未做 DCP 恢复。",
+      "next": "用不同 rank 哨兵值检查写盘、重载及恢复后更新。"
+    },
+    {
+      "id": "N16",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "BF16初始化缺torch.npu.matmul精度控制入口",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N17",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "确定性内存填充API缺失",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N18",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Tensor.to(meta)设备语义错误",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N19",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Parameter构造清除meta状态",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N20",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "HP复制旧属性覆盖新meta状态",
+      "result": "旧 CPU 参数字典覆盖后 meta 标志仍为 True，未运行原 HP 完整转换。",
+      "next": "用实际模型空权重上下文复核。"
+    },
+    {
+      "id": "N21",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Linear未向工厂传递device",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N22",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "meta随机初始化进入真实InplaceCopy",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N23",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Tensor.uniform_(meta)触发实体数据搬运",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N24",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Tensor.log(meta)触发实体数据搬运",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N25",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "LayerNorm构造不接受device参数",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N26",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "cat(meta)在FC1权重合并时触发实体搬运",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N27",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "chunk(meta)进入实体Ascend计算",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N28",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "meta空切片失败（缩维条件路径，低优先级）",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N29",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "view(meta)展平进入实体Ascend计算",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N30",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "zeros忽略meta设备；new_zeros继承设备后返回NPU",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N31",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Module.to_empty接口缺失",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N32",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "empty_like自然调用丢DTensor及全局布局",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N33",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "DisableTorchFunctionSubclass为None，阻塞DTensor.data读写",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N34",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "_C._swap_tensor_impl缺失，阻塞FSDP刷新分片存储",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N35",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "nn.init.normal_(DTensor)以普通Tensor作为copy_源导致失败",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N36",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "torch.npu RNG get/set导出不接受device参数",
+      "result": "带 device 的 get_state/set_state 及普通 NPU normal_ 重放成功。",
+      "next": "补多设备流切换验证。"
+    },
+    {
+      "id": "N37",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "普通NPU normal_恢复同一RNG状态后不能重放",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N38",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "uniform_(DTensor)创建普通源导致copy_拒绝",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N39",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "ones_/zeros_/constant_创建普通源导致DTensor.copy_拒绝",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N40",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "DTensor.uniform_方法返回普通Tensor并丢布局",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N41",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "DTensor.log及torch.log自然调用返回普通Tensor",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N42",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "nn.Module.get_buffer缺失",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N43",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "torch.__future__参数交换转换策略入口缺失",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "N44",
+      "status": "局部证据",
+      "category": "双卡分片",
+      "scenario": "AttnRes",
+      "problem": "history.new_empty将shape拆为多个位置参数",
+      "result": "普通 new_empty 可用，双卡 DTensor 多参数返回无布局的普通 Tensor。",
+      "next": "核对 AttnRes history 应有布局并改成单尺寸元组做对照。"
+    },
+    {
+      "id": "N45",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "标量反向幂在Ascend报CPU/Ascend混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N46",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "标量反向减法在Ascend报CPU/Ascend混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N47",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "arange忽略device导致真实数据边界解析设备混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N48",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "NPU labels >= 0 导致CPU/Ascend设备混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N49",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "MoE辅助损失 assignments > 0 报CPU/Ascend混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N50",
+      "status": "环境不同",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "DSA元数据拒绝ops-transformer 9.2.0",
+      "result": "当前使用 CANN 9.2.1，不能得出 9.2.0 版本限制已解除。",
+      "next": "保留版本限制，若要求 9.2.0 再单独验证。"
+    },
+    {
+      "id": "N51",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Ascend Tensor.ne(Python标量)设备混用，阻塞CE有效token计数",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N52",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "Ascend where的Python标量分支导致CPU/Ascend混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N53",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "ClampMin反向GreaterEqual发生CPU/Ascend混用",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "N54",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "Ascend同步barrier设备错误阻塞checkpoint保存",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N55",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "all_gather_object长度输入CPU与NPU输出混用",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N56",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "缺少_foreach_copy_，DCP广播批次复制失败",
+      "result": "只验证对应符号、属性、签名或导入，不证明算子或模块全链路。",
+      "next": "按历史调用参数补测功能、设备及输出语义。"
+    },
+    {
+      "id": "CMP-001",
+      "status": "依赖顺序",
+      "category": "数值与对照",
+      "scenario": "公共 / 待映射",
+      "problem": "Adapter 初始化前导入 torch 失败",
+      "result": "全新子进程直接 import torch 失败；先加载 mindspore.msadapter 后成功。",
+      "next": "将初始化放在每个子进程最早入口。"
+    },
+    {
+      "id": "CMP-002",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "公共 / 待映射",
+      "problem": "前向对照误启 checkpoint 写入控制",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "CMP-003",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "公共 / 待映射",
+      "problem": "首步 Loss 相同，main_grad 存在差异",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "CMP-004",
+      "status": "局部证据",
+      "category": "数值与对照",
+      "scenario": "公共 / 待映射",
+      "problem": "rsqrt 反向 FP32 舍入差异传到 RMSNorm",
+      "result": "两路线独立 rsqrt 与显式链 dx 一致；rms_norm 反向在 RMS、KV 样本分别差 4、6 个元素。",
+      "next": "分离融合路径，比较舍入顺序和累加精度。"
+    },
+    {
+      "id": "N57",
+      "status": "待核实",
+      "category": "接口与运行时",
+      "scenario": "Device Engram",
+      "problem": "msrun 调度进程误读 DEVICE_ID",
+      "result": "双卡使用独立进程，未走无 DEVICE_ID 的 msrun 调度入口。",
+      "next": "使用原调度器和 worker 入口单独复验。"
+    },
+    {
+      "id": "N58",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "公共 / 待映射",
+      "problem": "torch.tensor 显式指定 NPU 仍返回 CPU",
+      "result": "单卡检查通过，限 checks2.sh 中该编号的断言。",
+      "next": "补测调用方及实际训练路径，按原关闭条件验收。"
+    },
+    {
+      "id": "CMP-005",
+      "status": "小例通过",
+      "category": "数值与对照",
+      "scenario": "Device Engram",
+      "problem": "Device Engram 的 sqrt 反向舍入差异",
+      "result": "sqrt 与长度 3584 mean 的原始探针报告中两路线输入、上游梯度和 native 摘要一致。",
+      "next": "补原尺寸 Device Engram 网络验证。"
+    },
+    {
+      "id": "CMP-006",
+      "status": "小例通过",
+      "category": "数值与对照",
+      "scenario": "Device Engram",
+      "problem": "mean 反向在归约长度 3584 时舍入不同",
+      "result": "sqrt 与长度 3584 mean 的原始探针报告中两路线输入、上游梯度和 native 摘要一致。",
+      "next": "补原尺寸 Device Engram 网络验证。"
+    },
+    {
+      "id": "N59",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "Device Engram",
+      "problem": "DTensor.clone 丢失 Sinkhorn 动量布局",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "N60",
+      "status": "小例通过",
+      "category": "双卡分片",
+      "scenario": "公共 / 待映射",
+      "problem": "销毁默认进程组后 Adapter 仍报告已初始化",
+      "result": "两 rank 均通过 multi.sh 对应断言，范围仅限 2 卡、当前输入。",
+      "next": "在目标配置复核，涉及恢复时另验落盘和重载。"
+    },
+    {
+      "id": "CMP-007",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "Device Engram",
+      "problem": "裁剪前梯度相同，八卡全局范数相差 1 ULP",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "CMP-008",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "Device Engram",
+      "problem": "动量一致时 WKV 参数更新仍有差异",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "N63",
+      "status": "小例通过",
+      "category": "数值与对照",
+      "scenario": "Device Engram",
+      "problem": "布尔索引后读取长度导致取批越界",
+      "result": "开启和关闭等待时，各 96 次调用的 view、tuple、length 错误均为 0。",
+      "next": "对照 p009wait.log，扩大异步压力与数据分布。"
+    },
+    {
+      "id": "N64",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "Pre 缺少路线2训练绑定",
+      "result": "mHC Pre/Sinkhorn 及 Post 相关契约测试通过，未复测现场 cMHC 的全部尺寸与训练绑定。",
+      "next": "结合 supp.log 补查现场导出与融合分支。"
+    },
+    {
+      "id": "N65",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "Muon 步后未触发 QK 裁剪",
+      "result": "撤除历史候选钩子后，原生 step/post/step 顺序与阈值裁剪正确，移除钩子后对照通过。",
+      "next": "对照 ptqk.log，避免历史候选重复注册。"
+    },
+    {
+      "id": "N66",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "调度子进程无法导入内嵌包",
+      "result": "子进程按顺序初始化 Adapter 与提前导入 torch 的结果需区分。",
+      "next": "核对实际调度器的子进程导入顺序。"
+    },
+    {
+      "id": "N67",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "缺少 _register_state_dict_hook",
+      "result": "保存和加载钩子均已触发，事件顺序 save、load。",
+      "next": "补测嵌套模块及分片恢复。"
+    },
+    {
+      "id": "N68",
+      "status": "小例通过",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "缺少 register_load_state_dict_pre_hook",
+      "result": "保存和加载钩子均已触发，事件顺序 save、load。",
+      "next": "补测嵌套模块及分片恢复。"
+    },
+    {
+      "id": "N69",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "导入 FX traceback 失败",
+      "result": "重算依赖或符号探测可用，未验动态重算完整协议。",
+      "next": "结合 sac_deps.log 补测真实选择性重计算。"
+    },
+    {
+      "id": "N70",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "缺少 functorch 的 is_fun",
+      "result": "重算依赖或符号探测可用，未验动态重算完整协议。",
+      "next": "结合 sac_deps.log 补测真实选择性重计算。"
+    },
+    {
+      "id": "N71",
+      "status": "入口可用",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "忽略集合引用缺失的设备算子",
+      "result": "重算依赖或符号探测可用，未验动态重算完整协议。",
+      "next": "结合 sac_deps.log 补测真实选择性重计算。"
+    },
+    {
+      "id": "N72",
+      "status": "局部证据",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "TopK 未复用缓存",
+      "result": "分发模式内捕获 aten.topk.default，未验证缓存命中次数。",
+      "next": "统计真实重计算时调用次数及索引一致性。"
+    },
+    {
+      "id": "N73",
+      "status": "待整网",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "仅 3/83 个参数有梯度",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "N74",
+      "status": "待整网",
+      "category": "保存与恢复",
+      "scenario": "现场 T1",
+      "problem": "八卡优化器落盘仅剩 1/8",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "N75",
+      "status": "小例通过",
+      "category": "保存与恢复",
+      "scenario": "现场 T1",
+      "problem": "包装层内部名与公开键不一致",
+      "result": "移除旧候选源码替换后，原实现的嵌套键及包装层公开键反查均成功。",
+      "next": "对照 msn75_wrapper.log，补整网恢复。"
+    },
+    {
+      "id": "N76",
+      "status": "复现",
+      "category": "保存与恢复",
+      "scenario": "现场 T1",
+      "problem": "未完成一轮就推进 epoch",
+      "result": "抽取现场 HP 训练循环，3/43 步中断后标为 epoch=1，恢复仍停在 3。候选控制为 [0,4]。",
+      "next": "仅在完成完整 epoch 后推进，补测跨轮、中断重启与数据游标。"
+    },
+    {
+      "id": "N77",
+      "status": "复现",
+      "category": "接口与运行时",
+      "scenario": "现场 T1",
+      "problem": "启用确定性时访问缺失的 cuDNN",
+      "result": "msadapter.backends 无 cudnn；探测保护对照可继续。",
+      "next": "限定后端条件，保证 Ascend 确定性路径不依赖 cuDNN。"
+    },
+    {
+      "id": "CMP-009",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "现场 T1",
+      "problem": "mHC FFN 梯度出现位差",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "CMP-010",
+      "status": "待整网",
+      "category": "数值与对照",
+      "scenario": "现场 T1",
+      "problem": "梯度裁剪系数出现位差",
+      "result": "该条关闭需要原始网络、完整分片、训练轨迹或整网恢复证据。",
+      "next": "交由专项二或对应整网专项，禁止用小例替代。"
+    },
+    {
+      "id": "N78",
+      "status": "互载限制",
+      "category": "保存与恢复",
+      "scenario": "现场 T1",
+      "problem": "CPU 随机状态格式不兼容",
+      "result": "PTA 生成 5056 字节 CPU RNG 状态，MS 只接受 16 字节，读取失败。",
+      "next": "先明确兼容要求，定义中立状态或各自保存恢复，不能截断。"
+    },
+    {
+      "id": "N79",
+      "status": "互载限制",
+      "category": "保存与恢复",
+      "scenario": "现场 T1",
+      "problem": "路线1 缺少路线2 存档中的框架类型",
+      "result": "路线 2 写出的 Size 在纯 PTA 进程反序列化依赖 msadapter。",
+      "next": "以维度元组等中立格式落盘，兼容旧档读取。"
+    },
+    {
+      "id": "PERF-001",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "分块交叉熵的权重梯度累加",
+      "result": "PTA 分块 CE 非连续与连续权重 25.79 / 15.51 ms，布局不同，不能当作同版优化比。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-002",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "INT64 ones_like 触发 AiCPU",
+      "result": "16384 元素 mint / Adapter 为 13.70 / 39.45 µs。未采集 AiCPU 轨迹。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-003",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "Muon 大矩阵重复复制",
+      "result": "PTA 与 MS 大矩阵输出摘要一致，MS 最后一轮 out 12.72 ms。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-004",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "按形状创建 INT64 ones 触发 AiCPU",
+      "result": "INT64 ones，4096 / 16384 元素分别 16.37 / 15.41 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-005",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "同设备上下文重复解析路径",
+      "result": "151.44 µs/上下文，100 次 realpath 调用。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-006",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "重计算阶段重复执行 TopK",
+      "result": "合成反例中复用旧索引会改变第 3、4 位梯度；本轮未量化重算收益。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-007",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "PyBoost 判断重复查询设备号",
+      "result": "PyBoost 判断 1.69 µs，permute 9.04 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-008",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "同型张量重复查询 dtype",
+      "result": "同类型两项、四项提升分别为 4.88、10.16 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-009",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "序列边界查找与动态长度读取",
+      "result": "PTA 边界查找原版/候选 27.54 / 14.72 µs；MS 两种等待设置下均无长度错误。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-010",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "逐微批读取训练损失",
+      "result": "4 微批共 12 次 item()，属于调用次数统计。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-011",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "裁剪梯度时重复请求同设备转换",
+      "result": "16 个范数触发 16 次同设备转换请求。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-012",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "重计算时重复解析设备描述符",
+      "result": "两路线摘要相同。设备读取 MS / PTA 1.305 / 0.115 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-013",
+      "status": "替代补测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "插件开启时 clone 仍读取张量设备",
+      "result": "旧脚本要求已删除的源码顺序；当前实现先判断插件。另测 32×32 clone 22.19 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-014",
+      "status": "替代补测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "插件开启时 new_full 仍查询全局设备目标",
+      "result": "旧脚本检查旧源码失败。另测 32×32 new_full 24.60 µs，发现叶子语义差异。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-015",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "add、mul 在 out=None 时仍经通用函数转发",
+      "result": "add Tensor 原版/候选 27.26 / 27.30 µs，10 轮仅 4 轮胜出。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-016",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "HSDP 分配梯度分片缓冲区时重复查询设备",
+      "result": "FP32 512 无额外处理同步计时 43.21 / 232.01 µs，候选在该场景更慢。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    },
+    {
+      "id": "PERF-017",
+      "status": "性能观测",
+      "category": "性能",
+      "scenario": "T1 性能微例",
+      "problem": "HSDP 恢复梯度分片形状时重复展平和截取",
+      "result": "双路线各 12 条 PASS；FP32 (3,512) 可复用时 51.32 / 13.32 µs。",
+      "next": "在同配置、同版本控制下重复 A/B，并核对梯度与调度，勿外推整网收益。"
+    }
+  ],
+  "additional": [
+    {
+      "id": "NEW-01",
+      "problem": "new_full 叶子与梯度不一致",
+      "category": "自动求导",
+      "result": "源张量 requires_grad=True，结果也请求梯度。PTA 为叶子，标量和矩阵 grad.sum 为 1.5、1536；MS 为非叶子且 grad 为 None。源张量关闭求导时均正常。",
+      "next": "让工厂结果独立于源张量计算图，覆盖两种源状态、标量与矩阵。"
+    },
+    {
+      "id": "NEW-02",
+      "problem": "稀疏 Embedding 梯度变为稠密",
+      "category": "Host / 优化器",
+      "result": "CPU Embedding(16,4,sparse=True)，索引 [1,1,3]，转 NPU 求和反向。PTA 梯度稀疏且 SparseAdam 成功；MS 梯度稠密，更新报错。",
+      "next": "核对稀疏梯度构建和跨设备反向，验证重复行合并与未命中行不变。"
+    },
+    {
+      "id": "NEW-03",
+      "problem": "AdamW 构造不接受 fused=True",
+      "category": "API",
+      "result": "PTA 构造成功，MS 报 unexpected keyword。与 HP 内部 _fused_adamw_ 分开。",
+      "next": "明确支持范围，补参数校验与对应分支；不能无声忽略。"
+    },
+    {
+      "id": "NEW-04",
+      "problem": "融合 RMSNorm 反向仍有位差",
+      "category": "精度",
+      "result": "同输入显式 rsqrt 链与 dx 差异均为 0；rms_norm 的 RMS/KV 两组梯度分别差 4/6 个元素，BF16 和 FP32 模式均可见。",
+      "next": "关联 CMP-004，核对融合归约、舍入以及权重乘法次序。"
+    },
+    {
+      "id": "NEW-05",
+      "problem": "ClampMin 默认设备路径失败",
+      "category": "设备分发",
+      "result": "显式 npu 首次调用成功，未指定设备时 kernel 创建失败；关联 A12，实际输入设备仍需隔离。",
+      "next": "补打默认设备、输入设备和内核选择，分别测 CPU、Ascend 与上下文切换。"
+    }
+  ]
+}

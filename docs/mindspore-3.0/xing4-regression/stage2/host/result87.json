@@ -1,0 +1,94 @@
+{
+  "dtype_rule": "torch.int64 and mindspore.int64 -> int64 only. All other records including SHA-256, shape, field keys and slot order are compared unchanged.",
+  "pt": {
+    "counts": {
+      "exit_code": 0,
+      "ranks": 8,
+      "tables": 16,
+      "init_params": 1064,
+      "points": 240,
+      "cpu_chunks": 480,
+      "table_updates": 480,
+      "changed": 464,
+      "g_present": 31440,
+      "g_absent": 480,
+      "w_present": 31920,
+      "w_absent": 0
+    },
+    "source": "d227cffc4efdf119e1139b20a1a5f633a4e8da78a42d314a05091b92245b1021",
+    "inputs": "a15b8dc8010c6e5d3472c942997035eeedc1a88442c5f44e759fa3c692c46235",
+    "first": {
+      "training/foundation_loss": 12.531233787536621,
+      "training/foundation_loss/mtp": 1.2496328353881836,
+      "training/router_aux_loss": 1.0774145126342773,
+      "training/grad_norm": 3.5333704948425293,
+      "training/lr": 6.666666666666667e-7
+    },
+    "last": {
+      "training/foundation_loss": 12.501155853271484,
+      "training/foundation_loss/mtp": 1.2474058866500854,
+      "training/router_aux_loss": 1.1339112520217896,
+      "training/grad_norm": 4.794539928436279,
+      "training/lr": 0.00002
+    }
+  },
+  "ms": {
+    "counts": {
+      "exit_code": 0,
+      "ranks": 8,
+      "tables": 16,
+      "init_params": 1064,
+      "points": 240,
+      "cpu_chunks": 480,
+      "table_updates": 480,
+      "changed": 464,
+      "g_present": 31440,
+      "g_absent": 480,
+      "w_present": 31920,
+      "w_absent": 0
+    },
+    "source": "d227cffc4efdf119e1139b20a1a5f633a4e8da78a42d314a05091b92245b1021",
+    "inputs": "a15b8dc8010c6e5d3472c942997035eeedc1a88442c5f44e759fa3c692c46235",
+    "first": {
+      "training/foundation_loss": 12.531233787536621,
+      "training/foundation_loss/mtp": 1.2496328353881836,
+      "training/router_aux_loss": 1.0774145126342773,
+      "training/grad_norm": 3.5333704948425293,
+      "training/lr": 6.666666666666667e-7
+    },
+    "last": {
+      "training/foundation_loss": 12.501155853271484,
+      "training/foundation_loss/mtp": 1.2474058866500854,
+      "training/router_aux_loss": 1.1339112520217896,
+      "training/grad_norm": 4.794539928436279,
+      "training/lr": 0.00002
+    }
+  },
+  "comparisons": {
+    "initial": 1064,
+    "host_initial": 16,
+    "inputs": 240,
+    "topology": 240,
+    "training/foundation_loss": 240,
+    "training/foundation_loss/mtp": 240,
+    "training/router_aux_loss": 240,
+    "training/grad_norm": 240,
+    "training/lr": 240,
+    "g": 31440,
+    "both_missing_grad": 480,
+    "w": 31920,
+    "host-w": 480,
+    "rows": 480,
+    "optimizer_bits": 240
+  },
+  "errors": {},
+  "first_difference": {},
+  "max_absolute_difference": {
+    "training/foundation_loss": 0,
+    "training/foundation_loss/mtp": 0,
+    "training/router_aux_loss": 0,
+    "training/grad_norm": 0,
+    "training/lr": 0
+  },
+  "pass": true
+}

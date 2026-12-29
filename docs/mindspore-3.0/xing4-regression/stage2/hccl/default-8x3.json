@@ -1,0 +1,80 @@
+{
+  "devices": 8,
+  "steps": 3,
+  "global_batch_size": 8,
+  "config": "six-layer/adamw-bias-off",
+  "ranks_steps": 24,
+  "microbatches": 24,
+  "dtype_normalization": "Remove torch. and mindspore. prefixes only",
+  "microbatches_match": 24,
+  "metrics": {
+    "training/foundation_loss": {
+      "equal": 24,
+      "max_abs": 0
+    },
+    "training/foundation_loss/mtp": {
+      "equal": 24,
+      "max_abs": 0
+    },
+    "training/router_aux_loss": {
+      "equal": 24,
+      "max_abs": 0
+    },
+    "training/grad_norm": {
+      "equal": 24,
+      "max_abs": 0
+    },
+    "training/lr": {
+      "equal": 24,
+      "max_abs": 0
+    }
+  },
+  "rank0": {
+    "pt": [
+      {
+        "training/foundation_loss": 12.468999862670898,
+        "training/foundation_loss/mtp": 1.2532405853271484,
+        "training/router_aux_loss": 1.0794353485107422,
+        "training/grad_norm": 4.348810195922852,
+        "training/lr": 2.6666666666666667e-8
+      },
+      {
+        "training/foundation_loss": 12.45022201538086,
+        "training/foundation_loss/mtp": 1.2561942338943481,
+        "training/router_aux_loss": 1.1707195043563843,
+        "training/grad_norm": 5.836994647979736,
+        "training/lr": 5.3333333333333334e-8
+      },
+      {
+        "training/foundation_loss": 12.463939666748047,
+        "training/foundation_loss/mtp": 1.2559293508529663,
+        "training/router_aux_loss": 1.108136773109436,
+        "training/grad_norm": 4.597656726837158,
+        "training/lr": 8e-8
+      }
+    ],
+    "ms": [
+      {
+        "training/foundation_loss": 12.468999862670898,
+        "training/foundation_loss/mtp": 1.2532405853271484,
+        "training/router_aux_loss": 1.0794353485107422,
+        "training/grad_norm": 4.348810195922852,
+        "training/lr": 2.6666666666666667e-8
+      },
+      {
+        "training/foundation_loss": 12.45022201538086,
+        "training/foundation_loss/mtp": 1.2561942338943481,
+        "training/router_aux_loss": 1.1707195043563843,
+        "training/grad_norm": 5.836994647979736,
+        "training/lr": 5.3333333333333334e-8
+      },
+      {
+        "training/foundation_loss": 12.463939666748047,
+        "training/foundation_loss/mtp": 1.2559293508529663,
+        "training/router_aux_loss": 1.108136773109436,
+        "training/grad_norm": 4.597656726837158,
+        "training/lr": 8e-8
+      }
+    ]
+  }
+}
