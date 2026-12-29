@@ -1,10 +1,12 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-29 18:58（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-29 19:27（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
 > 本分支保留汇总、逐项结果与对比数据。离线查看交互看板时，请下载本目录并用浏览器打开 dashboard.html。原始训练日志、样本与机器配置单独保存。
+
+[查重索引](known.csv) · [受影响配置与复验](coverage.csv)。先按阶段和关键接口查重，同一根因只由一人定位。其他人保留本配置复验记录。索引含历史观察，不能将行数当作新增缺陷数。
 
 ## 一、本轮汇报
 
@@ -121,6 +123,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-29|S2-01|BASE01 八卡 MS 默认算法与历史 PTA Mesh 对照 30 步。240/240 个微批一致，5 项指标各 240/240 一致，最大绝对差为 0。未采集梯度与更新权重分片，仍需本轮默认算法 PTA 对照|[历史基线对比](stage2/hccl/historical-8x30.json)|
 |12-29|CFG-A03|首轮八卡两路线均未完成第 6 步。A03-01 已有主线实现，A03-02 待缩小复现。六份配置的预检不计入整网通过|[CFG-A03 排查记录](stage2/a03/README.md)|
 |12-29|A03-02|CPU 向非连续 NPU 列切片复制，单卡 4 项均复现，改后 6 项通过。仅记录小例结论，未计整网通过|[PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)|
+|12-29|CFG-A03|替换 DSA 调用后 PTA 8/8 完成第 6 步。MS 恢复仍失败，复核发现 CPU 源切片不连续，目标连续。#1115 首版只覆盖另一种布局|[复验记录](stage2/a03/README.md)|
 
 ## 八、维护规则
 
