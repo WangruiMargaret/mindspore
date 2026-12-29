@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 00:23（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 01:20（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -132,6 +132,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-29|A03 联合复验|#1144 单卡 6 组梯度小例通过，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 单卡 10/10 通过，等待门禁。组合修复后，八卡从第 5 步恢复，第 6～30 步共 25 步，200 组卡步记录一致。未验证纯主线和性能。|[复验记录](stage2/a03/README.md)|
 |12-29|A03-02 门禁|[PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 的提交 87374bb0029 于 12 月 29 日 23:43 通过 [Jenkins #895](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/895)，尚未合入。|[复验记录](stage2/a03/README.md)|
 |12-30|A03-05 门禁|[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 的 5f0e7aeb12b 在 [门禁 #921](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/921) 的 CPU 冒烟测试失败。多线程反向用例 test_no_autodiff_engine_leak 的子进程收到 SIGSEGV。该用例直接使用 PyNative，未直接调用本次修改的 MSAdapter 集合通信接口。关联性待复核，暂不新增 A03 问题。|[复验记录](stage2/a03/README.md)|
+|12-30|A03-03 门禁|KDA 上下文并行 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133) 的提交 7920de65e17 于 12 月 30 日 01:13 通过 [门禁 #916](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/916)，尚未合入。|[复验记录](stage2/a03/README.md)|
 
 ## 八、维护规则
 

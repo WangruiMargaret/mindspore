@@ -237,3 +237,7 @@ print(x.asnumpy())
 ### A03-05 门禁复核
 
 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 的 5f0e7aeb12b 在 [门禁 #921](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/921) 的 CPU 冒烟测试失败。多线程反向用例 test_no_autodiff_engine_leak 的子进程收到 SIGSEGV。该用例直接使用 PyNative，未直接调用本次修改的 MSAdapter 集合通信接口。关联性待复核，暂不新增 A03 问题。
+
+### A03-03 门禁复核
+
+KDA 上下文并行 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133) 的提交 7920de65e17 于 12 月 30 日 01:13 通过 [门禁 #916](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/916)，尚未合入。
