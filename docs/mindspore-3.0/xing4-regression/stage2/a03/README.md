@@ -233,3 +233,7 @@ print(x.asnumpy())
 ### A03-02 门禁结果
 
 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 的提交 87374bb0029 于 12 月 29 日 23:43 通过 [Jenkins #895](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/895)，尚未合入。
+
+### A03-05 门禁复核
+
+[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 的 5f0e7aeb12b 在 [门禁 #921](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/921) 的 CPU 冒烟测试失败。多线程反向用例 test_no_autodiff_engine_leak 的子进程收到 SIGSEGV。该用例直接使用 PyNative，未直接调用本次修改的 MSAdapter 集合通信接口。关联性待复核，暂不新增 A03 问题。
