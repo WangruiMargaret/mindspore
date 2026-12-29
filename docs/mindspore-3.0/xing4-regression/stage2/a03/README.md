@@ -193,3 +193,30 @@ print("PASS", work.count)
 ### 反向待定位
 
 PTA 8/8 完成第 6 步。MS 运行到 loss.backward()，至少 6 个进程报告 CheckDeviceCount，尚未判定根因或是否与其他配置重复。保留为待查现象，不单独计入新增缺陷或精度失败。
+
+## A03-06 · 词表并行交叉熵反向布尔掩码赋值
+
+反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致，八卡复验中。
+
+- 保持设备检查开启。rank 0 的 1,380 个反向节点中，DistributedCrossEntropyFunction 收到 NPU 梯度后没有完成。单卡缩小到 grad_input[ignore_indices_expanded] = 0.0。未带忽略标签时通过，加入 -100 后失败。
+- 目标和索引均在 NPU。扩展掩码、连续掩码、行掩码分别在独立进程触发 CPU 与 Ascend 混用。改用同设备同类型的零维张量或 masked_fill_ 均通过。与 #1115 的跨设备分片复制分开记录。
+- 验证方案仅在 MSAdapter 的 NPU 布尔掩码赋值路径将 Python 标量按目标类型和设备构造。两个词表起点各覆盖无忽略、部分忽略、全部忽略。6 组单卡输出与 CPU 对照一致，不能据此判定整网精度通过。
+
+```python
+import mindspore as ms
+ms.set_device("Ascend", 0)
+import mindspore.msadapter
+import torch
+
+x = torch.ones((4, 4), dtype=torch.float32, device="npu")
+mask = torch.tensor([False, False, False, True], dtype=torch.bool, device="npu")
+mask = mask.unsqueeze(-1).expand_as(x)
+ms.runtime.synchronize()
+x[mask] = 0.0
+ms.runtime.synchronize()
+print(x.asnumpy())
+```
+
+### 同轮门禁复核
+
+#1133 更新至 7920de65e17，重编后单卡 7/7 通过。#1140 更新至 666fe279de5，异常传播测试改用公开汇总接口，修复前 3 项均失败，修复后全文件 33/33 通过。

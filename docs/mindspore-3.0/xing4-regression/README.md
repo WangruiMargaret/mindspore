@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-29 22:33（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-29 23:13（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -17,12 +17,12 @@
 |专项一 · 历史核查|172 条建档，含 155 条功能等记录、17 条性能记录|15 条复现及 5 条新增观察中，2 条原范围通过，18 条跟踪|
 |专项二 · 整网|6 组 × 2 路线 × 30 步，合计 360 个训练步，1,440 对卡步记录|已完成 5 组独立计时，Host EP1 待补。33 份中 A03 已启动，另 32 份尚未启动|
 |断点续训|5 组做过恢复对照，4 组第 6 步通过，AttnRes 数值对齐至第 30 步|AttnRes 严格状态键待新存档复验，Host EP1 待测|
-|专项二 · 提交|原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 3 个 Issue 和 3 个正式 PR|合计 8 个 Issue、8 个 PR。原有 5 项见下表，A03 单独跟踪|
+|专项二 · 提交|原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 4 个 Issue 和 3 个正式 PR|合计 9 个 Issue、8 个 PR。原有 5 项见下表，A03 单独跟踪|
 |交接与分工|专项一两位新人各 6 项。33 份配置建议由负责人、新人 A、新人 B 分别主责 10、12、11 份|A03 由负责人先行诊断，已完成两位新人首批 5 份预检|
 
 1,440 对按 6 组 × 8 卡 × 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。
 
-**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。已记录 5 个阻塞点。A03-01 使用 HP 主线已有的汇总接口。A03-02 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。八卡复验进入反向，发现 CPU 与 Ascend 混用报错，首个算子待定位。
+**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。已记录 6 个阻塞点。A03-01 使用 HP 主线已有的汇总接口。A03-02 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致，八卡复验中。
 
 ## 二、当前优先级
 
@@ -128,6 +128,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-29|A03-02/03|恢复已对齐，权重 1,408/1,408、优化器状态 2,816/2,816 一致。第 6 步 MS 前向 8/8 缺 KDA 上下文并行接口，见 [A03-03 及 Issue #1124](https://github.com/mindspore-ai/mindspore/issues/1124)。|[复验记录](stage2/a03/README.md)|
 |12-29|A03-03/04|KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用已有 [Issue #1064](https://github.com/mindspore-ai/mindspore/issues/1064) 和 [PR #1099](https://github.com/mindspore-ai/mindspore/pull/1099) 复验，尚未完成双路线第 6 步。|[复验记录](stage2/a03/README.md)|
 |12-29|A03-04/05|复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。八卡复验进入反向，发现 CPU 与 Ascend 混用报错，首个算子待定位。|[复验记录](stage2/a03/README.md)|
+|12-29|A03-06|反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致，八卡复验中。|[复验记录](stage2/a03/README.md)|
 
 ## 八、维护规则
 
