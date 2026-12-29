@@ -152,3 +152,44 @@ print(callable(all_to_all), callable(getattr(ProcessGroup, "alltoall", None)),
 ```
 
 - B01 先验证 TP，B02 先检查 KDA 的状态并行开关和 FLA 包。只有进入列表式 EP 分发才关联 A03-04，不能直接判定其他配置失败。
+
+### A03-04 复验
+
+复用 #1099 的三个实现文件改动后，PTA 8/8 完成第 6 步，MS 8/8 未再报 alltoall 缺失，后续在 DSA 教师张量汇总处退出。仅确认此次 EP 前向分发通过。
+
+## A03-05 · 函数式集合通信返回结果时缺少张量包装能力
+
+复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。八卡复验进入反向，发现 CPU 与 Ascend 混用报错，首个算子待定位。
+
+- 同一配置，TP2 按第 1 维汇总，使用归档 HP 的 DSA 汇总接口替换，叠加 #1115、#1133、#1099。报错位于 MSAdapter 的 _maybe_wrap_tensor。底层已发出通信，当前适配层没有延迟等待所需的张量包装子类能力。
+- 处理方法为缺少包装能力时先 wait_tensor 再返回，避免通信未结束就读取数据。可能影响通信与计算重叠，性能未测。基于 next_gen 8303f6f67083，提交 7f5d18c2891b。
+- 以下 CPU 小例修改前报错，修改后输出 PASS 1。3 项新增测试修复前均失败，修复后整个文件 33 项均通过。
+
+```python
+import mindspore as ms
+ms.set_device("CPU")
+from mindspore import msadapter as torch
+from msadapter.distributed import _functional_collectives as fc
+from msadapter.distributed.c10d.process_group import register_work
+
+
+class Work:
+    def __init__(self):
+        self.count = 0
+
+    def wait(self):
+        self.count += 1
+
+
+x = torch.empty((2, 3), device="cpu")
+work = Work()
+register_work(x, work)
+y = fc._maybe_wrap_tensor(x)
+assert y is x and work.count == 1
+assert fc.wait_tensor(y) is y and work.count == 1
+print("PASS", work.count)
+```
+
+### 反向待定位
+
+PTA 8/8 完成第 6 步。MS 运行到 loss.backward()，至少 6 个进程报告 CheckDeviceCount，尚未判定根因或是否与其他配置重复。保留为待查现象，不单独计入新增缺陷或精度失败。
