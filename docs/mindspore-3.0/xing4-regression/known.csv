@@ -1,6 +1,6 @@
 ﻿"问题号","类别","现象","关键词","状态","关联","复核动作"
 "A03-01","TP 前向","稀疏注意力聚合头时报接口缺失","all_gather_single|gather_teacher_heads","归档兼容，主线已有实现","HP bbf2dee1","核对 torch 与 HP 版本。TP>1 对照 all_gather_tensor，检查原进程组及 wait_tensor。"
-"A03-02","加载分片","CPU 到 NPU 分片复制，区分源和目标步幅","CheckAutoH2D|Need to call Tensor.to first|The tensor device address type is 1","源与目标切片均已覆盖，单卡14/14，待八卡复验","MS #1114 / #1115","先核实 copy_、CPU 源、NPU 目标及步幅，同设备和连续写对照。仅报 Dispatch 不足以合并。"
+"A03-02","加载分片","CPU 到 NPU 分片复制，区分源和目标步幅","CheckAutoH2D|Need to call Tensor.to first|The tensor device address type is 1","单卡14/14，八卡加载摘要一致","MS #1114 / #1115","先核实 copy_、CPU 源、NPU 目标及步幅，同设备和连续写对照。仅报 Dispatch 不足以合并。"
 "S1-A10","模块导入","distributed.nn 缺少 rpc 绑定","distributed.nn|distributed.rpc","通过","见回归总台账","RPC 通信能力另行验收"
 "S1-N77","确定性","开启确定性访问缺失的 cuDNN","cudnn","通过","见回归总台账","原触发点通过，保留版本说明"
 "S1-N76","断点续训","中断时提前推进 epoch","epoch|data cursor","部分通过","见回归总台账","实测数据游标、优化器及 TP 同步"
@@ -29,3 +29,4 @@
 "S2-04c","Host EP1","normal_ 采样末位差异","standard deviation|0.02","P2 · 待定位","见回归总台账","追踪标量精度传递及舍入，保持原精度标准"
 "S2-05","设备分发","默认设备重复告警 NET-03","No input device found","已合入","MS #1092","只关闭重复告警，提速收益转 S2-06"
 "S2-06","整网性能","吞吐比 83.28%～89.95%","throughput|step_time","P1 · 待复测","见回归总台账","锁定版本、输入和卡组，先复测 PTA，再采集慢步和告警优化前后耗时"
+"A03-03","KDA 上下文并行","首次状态交换前缺少三个接口","Native KDA state CP requires|pre_process_fwd_kernel_merged|pre_process_bwd_kernel_merged|merge_fwd_bwd_kernel","八卡8/8复现，接口已核实","MS #1124","分别检查原生 PTA 和 MSAdapter 的 fla_npu.ops.ascendc，只有普通 KDA 入口不足以运行状态并行。"

@@ -107,3 +107,22 @@ assert dst.tolist() == [[0., 1., 2., 0.], [0., 3., 4., 0.]]
 |非连续 CPU 源，NPU 目标连续或为列切片|8/8，覆盖两种偏移和同步、非阻塞两种模式|
 
 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 已更新为单提交 87374bb0029，先在 CPU 端整理非连续源，目标不连续时再将源移到 NPU。沿用 [Issue #1114](https://github.com/mindspore-ai/mindspore/issues/1114)，不重复计数。测试使用隔离制品替换 Python 文件。下一步在空闲八卡上从各自第 5 步存档恢复，先比第 6 步，匹配后再验至第 30 步。
+
+## A03-03 · 恢复通过后，首次 KDA 状态交换前缺少三个接口
+
+恢复已对齐，权重 1,408/1,408、优化器状态 2,816/2,816 一致。第 6 步 MS 前向 8/8 缺 KDA 上下文并行接口，见 [A03-03 及 Issue #1124](https://github.com/mindspore-ai/mindspore/issues/1124)。
+
+- 恢复核查。src02 使用 #1115 的 87374bb0029。输入清单相同。每卡 176 份权重、352 项优化器状态逐项核对键、形状、类型和内容摘要。未再出现 CheckAutoH2D。PTA 八卡完成第 6 步，MS 未完成第 6 步，尚无该步梯度、更新权重或第 30 步对齐结论。
+- 触发条件。AscendC KDA 的状态并行度大于 1。state CP 的 _load_state_ops 在首次通信前要求额外的三个接口。原生 PTA 三个均可调用，MSAdapter 三个均缺失。两端普通 chunk_kda_fwd_prepare 均存在。
+- 版本。已核对 next_gen 8303f6f67083 的导出列表，A5 26.10.0 的算子库已有三个对应 ACLNN 入口。与普通反向重算 #1108 不同。B01/B02 只按是否触发 state CP 判断潜在影响，尚未实跑。
+- 方案。在 MSAdapter 现有第三方扩展中接通前反向状态摘要与原地合并，分别校验偏移、形状、方向和写回，再从原存档复验。不要关闭 CP 来计为通过。
+
+两个独立进程分别运行，原生 PTA 进程省略第一行。
+
+```python
+import mindspore.msadapter
+from fla_npu.ops import ascendc
+for name in ("chunk_kda_fwd_prepare", "pre_process_fwd_kernel_merged",
+             "pre_process_bwd_kernel_merged", "merge_fwd_bwd_kernel"):
+    print(name, callable(getattr(ascendc, name, None)))
+```
