@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-29 19:40（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-29 19:57（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -22,7 +22,7 @@
 
 1,440 对按 6 组 × 8 卡 × 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。
 
-**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。原版 PTA 的 TP 汇总接口缺失，MS 在加载目标切片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点。A03-02 单卡复现后提交 [Issue #1114](https://github.com/mindspore-ai/mindspore/issues/1114) 和 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)，首版单卡 6 项通过。隔离复验中 PTA 8/8 完成第 6 步，MS 8/8 仍在加载时失败，未作精度比较。
+**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。原版 PTA 的 TP 汇总接口缺失，MS 在加载分片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点。A03-02 单卡复现后提交 [Issue #1114](https://github.com/mindspore-ai/mindspore/issues/1114) 和 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)，首版复验 PTA 8/8 完成第 6 步，MS 8/8 仍在加载时失败。补充处理非连续 CPU 源后，单卡 14/14 通过。已更新原 PR，等待八卡复验。
 
 ## 二、当前优先级
 
@@ -124,6 +124,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-29|CFG-A03|首轮八卡两路线均未完成第 6 步。A03-01 已有主线实现，A03-02 待缩小复现。六份配置的预检不计入整网通过|[CFG-A03 排查记录](stage2/a03/README.md)|
 |12-29|A03-02|CPU 向非连续 NPU 列切片复制，单卡 4 项均复现，改后 6 项通过。仅记录小例结论，未计整网通过|[PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)|
 |12-29|CFG-A03|替换 DSA 调用后 PTA 8/8 完成第 6 步。MS 恢复仍失败，复核发现 CPU 源切片不连续，目标连续。#1115 首版只覆盖另一种布局|[复验记录](stage2/a03/README.md)|
+|12-29|CFG-A03|补充处理非连续 CPU 源后，单卡 14/14 通过。已更新原 PR，等待八卡复验。|[补充复验](stage2/a03/README.md)|
 
 ## 八、维护规则
 
