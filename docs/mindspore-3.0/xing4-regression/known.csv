@@ -31,5 +31,5 @@
 "S2-06","整网性能","吞吐比 83.28%～89.95%","throughput|step_time","P1 · 待复测","见回归总台账","锁定版本、输入和卡组，先复测 PTA，再采集慢步和告警优化前后耗时"
 "A03-03","KDA 上下文并行","首次状态交换前缺少三个接口","Native KDA state CP requires|pre_process_fwd_kernel_merged|pre_process_bwd_kernel_merged|merge_fwd_bwd_kernel","单卡4组一致，7/7通过，八卡越过接口检查","MS #1124 / #1133（门禁 #916 通过）","分别检查原生 PTA 和 MSAdapter 的 fla_npu.ops.ascendc，若接口存在但符号缺失，核对 FLA 包路径。"
 "A03-04","EP 分发","不均匀分片列表交换缺少进程组方法","ProcessGroup.*has no attribute.*alltoall|_EPAllToAllUneven","复用 #1099 已越过原报错","MS #1064 / #1099","检查 ProcessGroup.alltoall 和 AllToAllOptions.asyncOp，区分列表式与单张量接口。"
-"A03-05","DSA TP 汇总","all_gather_tensor 在返回前访问缺失的分发查询","_get_dispatch_mode|_maybe_wrap_tensor","CPU 33/33，整网进入反向","MS #1139 / #1140（门禁 #921 待复核）","先确认底层已注册通信，再检查包装能力和等待次数，不能直接返回未等待的张量。"
-"A03-06","掩码赋值","交叉熵反向忽略标签置零报混合设备","DistributedCrossEntropyFunction|ignore_indices_expanded|_compute_cross_entropy_gradient","单卡10项通过，联合续训至30步一致","MS #1144 / #1146","检查目标和布尔掩码位置，对照 Python 标量和同设备同类型零维张量。单凭 Dispatch 不合并。"
+"A03-05","DSA TP 汇总","all_gather_tensor 在返回前访问缺失的分发查询","_get_dispatch_mode|_maybe_wrap_tensor","CPU 33/33，整网进入反向","MS #1139 / #1140（门禁 #933 重跑中）","先确认底层已注册通信，再检查包装能力和等待次数，不能直接返回未等待的张量。"
+"A03-06","掩码赋值","交叉熵反向忽略标签置零报混合设备","DistributedCrossEntropyFunction|ignore_indices_expanded|_compute_cross_entropy_gradient","单卡10项通过，联合续训至30步一致","MS #1144 / #1146（门禁 #932 运行中）","检查目标和布尔掩码位置，对照 Python 标量和同设备同类型零维张量。单凭 Dispatch 不合并。"

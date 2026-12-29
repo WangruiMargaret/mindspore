@@ -241,3 +241,7 @@ print(x.asnumpy())
 ### A03-03 门禁复核
 
 KDA 上下文并行 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133) 的提交 7920de65e17 于 12 月 30 日 01:13 通过 [门禁 #916](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/916)，尚未合入。
+
+### 12 月 30 日 02:40 门禁跟踪
+
+[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 已重新触发 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933)，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的 [#932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932) 同在运行。
