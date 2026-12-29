@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-29 18:47（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-29 18:58（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -15,12 +15,12 @@
 |专项一 · 历史核查|172 条建档，含 155 条功能等记录、17 条性能记录|15 条复现及 5 条新增观察中，2 条原范围通过，18 条跟踪|
 |专项二 · 整网|6 组 × 2 路线 × 30 步，合计 360 个训练步，1,440 对卡步记录|已完成 5 组独立计时，Host EP1 待补。33 份中 A03 已启动，另 32 份尚未启动|
 |断点续训|5 组做过恢复对照，4 组第 6 步通过，AttnRes 数值对齐至第 30 步|AttnRes 严格状态键待新存档复验，Host EP1 待测|
-|专项二 · 提交|5 个 Issue、5 个正式 PR，MindSpore 4 个、HyperParallel 1 个|合入 2 个，未合入 3 个。引用的历史 PR 不计入新增|
+|专项二 · 提交|原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 1 个 Issue 和 1 个正式 PR|合计 6 个 Issue、6 个 PR。原有 5 项见下表，A03 单独跟踪|
 |交接与分工|专项一两位新人各 6 项。33 份配置建议由负责人、新人 A、新人 B 分别主责 10、12、11 份|A03 由负责人先行诊断，已完成两位新人首批 5 份预检|
 
 1,440 对按 6 组 × 8 卡 × 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。
 
-**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。原版 PTA 的 TP 汇总接口缺失，MS 在加载目标切片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点，暂未新增 Issue 或 PR。
+**当前排查**　[CFG-A03 排查记录](stage2/a03/README.md)。原版 PTA 的 TP 汇总接口缺失，MS 在加载目标切片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点。A03-02 单卡复现后提交 [Issue #1114](https://github.com/mindspore-ai/mindspore/issues/1114) 和 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)，6 项测试通过，整网待复验。
 
 ## 二、当前优先级
 
@@ -120,6 +120,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-29|剩余 33 份|按三人投入重排 5 个批次，已核对 YAML、上游及分工。尚未启动新批次|[三人方案](plan.md)|
 |12-29|S2-01|BASE01 八卡 MS 默认算法与历史 PTA Mesh 对照 30 步。240/240 个微批一致，5 项指标各 240/240 一致，最大绝对差为 0。未采集梯度与更新权重分片，仍需本轮默认算法 PTA 对照|[历史基线对比](stage2/hccl/historical-8x30.json)|
 |12-29|CFG-A03|首轮八卡两路线均未完成第 6 步。A03-01 已有主线实现，A03-02 待缩小复现。六份配置的预检不计入整网通过|[CFG-A03 排查记录](stage2/a03/README.md)|
+|12-29|A03-02|CPU 向非连续 NPU 列切片复制，单卡 4 项均复现，改后 6 项通过。仅记录小例结论，未计整网通过|[PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115)|
 
 ## 八、维护规则
 

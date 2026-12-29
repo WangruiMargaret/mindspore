@@ -49,3 +49,36 @@ getattr(fc, "all_gather_single")
 |12-29|归档 PTA|已完成加载，进入首次前向，8/8 触发 A03-01。未完成第 6 步|
 |12-29|归档 MS|8/8 在加载时出现 A03-02，尚未完成首次前向|
 |12-29|隔离诊断|准备同一处 DSA 接口替换，MS 侧另加分片复制诊断。等待两侧结果|
+
+## A03-02 的单卡复现和修复进展
+
+[MindSpore Issue #1114](https://github.com/mindspore-ai/mindspore/issues/1114) · [正式 PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) · [修复提交 2e55a9029e5](https://github.com/mindspore-ai/mindspore/commit/2e55a9029e597dc435209853507e85be51d0ecac)
+
+**缩小范围**　检查点加载时，目标可能只覆盖参数的部分列。目标列之间按行存放，相邻两行之间有空隙。下面单卡小例在原有制品上复现了相同的设备错误，无需真实存档。同步是为了让错误在这次复制后暴露。
+
+```python
+import mindspore as ms
+
+ms.set_device("Ascend", 0)
+import mindspore.msadapter
+import torch
+
+src = torch.tensor([[1., 2.], [3., 4.]], device="cpu")
+dst = torch.zeros((2, 4), device="npu")
+view = dst[:, 1:3]
+assert not view.is_contiguous()
+view.copy_(src)
+ms.runtime.synchronize()
+assert dst.tolist() == [[0., 1., 2., 0.], [0., 3., 4., 0.]]
+```
+
+|单卡对照|结论|
+|---|---|
+|CPU → NPU 整张量或连续行切片|通过|
+|CPU → NPU 非连续列切片|原逻辑 4/4 报错，覆盖列偏移 0 和 1，non_blocking 为 False 和 True|
+|先把源放到同一张 NPU 再复制|通过|
+|在 MSAdapter 中将 CPU 源移到非连续目标所在的 NPU，再调用原生复制|新增 4 项和原有 2 项均通过，检查源张量及目标相邻列|
+
+**范围**　基于 next_gen 8303f6f6708 提交，在已部署制品的独立副本替换 Python 文件验证。原文件与该基线内容相同。此路径会增加一份源张量大小的临时设备内存。尚未合入，不能据此判定 A03 已恢复或精度通过。
+
+**接续顺序**　先验证 A03-01 的同名接口替换，再在 MS 恢复过程中定位最先失败的复制请求。若 PTA 通过且修复前的 MS 仍失败，再用包含 #1115 改动的隔离版本重跑两条路线。每一轮先比较第 6 步，匹配后再从各自原存档跑至第 30 步。

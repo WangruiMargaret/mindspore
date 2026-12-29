@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172f45;font:15px/1.7 "Microsoft YaHei",sans-serif}main,nav{width:min(1500px,96%);margin:auto}main{padding:26px 0 60px}header{padding:26px 32px;color:#fff;background:linear-gradient(120deg,#103354,#106769);border-radius:14px}header div{letter-spacing:2px;color:#a5f1e0;font-size:12px}h1{font-size:clamp(22px,3vw,34px);margin:4px 0}h2{font-size:21px;margin:34px 0 12px;scroll-margin-top:74px}p{margin:12px 2px}a{color:#0865aa;text-underline-offset:3px}nav{position:sticky;top:0;background:#fff;display:flex;gap:22px;overflow-x:auto;padding:14px;box-shadow:0 1px 4px #132d4312;z-index:3}nav a{white-space:nowrap;text-decoration:none;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e2eaf0;vertical-align:top;min-width:90px}th{background:#e8eff6;white-space:nowrap;color:#36556c;position:sticky;top:0}td:first-child{font-weight:bold;color:#123e5d;white-space:nowrap}td:nth-last-child(2){min-width:148px}tr:hover{background:#f3fafb}.scroll{overflow:auto;max-height:72vh}.panel{background:white;border:1px solid #dfe7ef;border-radius:12px;overflow:hidden}.controls{display:flex;align-items:center;gap:12px;padding:12px;flex-wrap:wrap}input,button,select{border:1px solid #ccdbe4;border-radius:6px;background:white;padding:8px 11px;font:inherit;font-size:13px;color:#153953}input{width:235px}button{cursor:pointer}output{font-size:13px;color:#4b677a;margin-left:auto}td span{white-space:nowrap;border-radius:4px;font-size:13px;padding:4px 7px}.done{color:#046050;background:#daf5ec}.alert{color:#973912;background:#ffeadb}.open{color:#284e96;background:#e9efff}#s3+.panel table, #s6+.panel table{min-width:1150px}td:has(span){width:1%}td a{white-space:nowrap}@media print{nav,.controls{display:none}body{background:white}.scroll{max-height:none;overflow:visible}tr{break-inside:avoid}td,th{padding:4px;min-width:0!important;white-space:normal!important}table{min-width:0!important;font-size:10px}th{position:static}td span{font-size:10px;white-space:normal}@page{size:A3 landscape;margin:12mm}}
 </style></head><body><nav><a href="#s1">本轮汇报</a><a href="#s2">当前优先级</a><a href="#s3">专项二 &#183; 六类问题进度</a><a href="#s4">专项二 &#183; 八卡实验矩阵</a><a href="#s5">专项二 &#183; Issue 和正式 PR</a><a href="#s6">专项一 &#183; 20 条重点记录</a><a href="#s7">追加记录</a><a href="#s8">维护规则</a></nav><main><header><div>XING4　 /　 MS 3.0　 /　 PTA</div><h1>Xing4 双框架回归总台账</h1></header>
-<p>更新于 2026-12-29 18:47（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
+<p>更新于 2026-12-29 18:58（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
 <p><a href="stage1/README.md">专项一复验</a> &#183; <a href="stage2/README.md">专项二整网</a> &#183; <a href="stage2/hccl/README.md">默认 HCCL</a> &#183; <a href="stage2/host/README.md">Host EP1</a> &#183; <a href="stage2/attnres/README.md">AttnRes 续训</a></p>
 <p>&gt; 本分支保留汇总、逐项结果与对比数据。离线查看交互看板时，请下载本目录并用浏览器打开 dashboard.html。原始训练日志、样本与机器配置单独保存。</p>
 <h2 id="s1">一、本轮汇报</h2>
@@ -29,8 +29,8 @@
 </tr>
 <tr>
 <td>专项二 &#183; 提交</td>
-<td>5 个 Issue、5 个正式 PR，MindSpore 4 个、HyperParallel 1 个</td>
-<td>合入 2 个，未合入 3 个。引用的历史 PR 不计入新增</td>
+<td>原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 1 个 Issue 和 1 个正式 PR</td>
+<td>合计 6 个 Issue、6 个 PR。原有 5 项见下表，A03 单独跟踪</td>
 </tr>
 <tr>
 <td>交接与分工</td>
@@ -39,7 +39,7 @@
 </tr>
 </tbody></table></div></div>
 <p>1,440 对按 6 组 &#215; 8 卡 &#215; 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。</p>
-<p><strong>当前排查</strong>　<a href="stage2/a03/README.md">CFG-A03 排查记录</a>。原版 PTA 的 TP 汇总接口缺失，MS 在加载目标切片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点，暂未新增 Issue 或 PR。</p>
+<p><strong>当前排查</strong>　<a href="stage2/a03/README.md">CFG-A03 排查记录</a>。原版 PTA 的 TP 汇总接口缺失，MS 在加载目标切片时报设备错误，均为 8/8 复现。已记录 2 个阻塞点。A03-02 单卡复现后提交 <a href="https://github.com/mindspore-ai/mindspore/issues/1114">Issue #1114</a> 和 <a href="https://github.com/mindspore-ai/mindspore/pull/1115">PR #1115</a>，6 项测试通过，整网待复验。</p>
 <h2 id="s2">二、当前优先级</h2>
 <div class="panel" data-column="-1"><div class="controls"><input type="search" placeholder="查编号、配置、关键词" aria-label="筛选当前表"><select aria-label="按进展筛选"><option value="">全部状态</option></select><output></output><button type="button">清除筛选</button></div><div class="scroll"><table><thead><tr>
 <th>顺序</th>
@@ -611,6 +611,12 @@
 <td>CFG-A03</td>
 <td>首轮八卡两路线均未完成第 6 步。A03-01 已有主线实现，A03-02 待缩小复现。六份配置的预检不计入整网通过</td>
 <td><a href="stage2/a03/README.md">CFG-A03 排查记录</a></td>
+</tr>
+<tr>
+<td>12-29</td>
+<td>A03-02</td>
+<td>CPU 向非连续 NPU 列切片复制，单卡 4 项均复现，改后 6 项通过。仅记录小例结论，未计整网通过</td>
+<td><a href="https://github.com/mindspore-ai/mindspore/pull/1115">PR #1115</a></td>
 </tr>
 </tbody></table></div></div>
 <h2 id="s8">八、维护规则</h2>
