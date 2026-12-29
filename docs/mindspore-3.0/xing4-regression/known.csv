@@ -1,6 +1,6 @@
 ﻿"问题号","类别","现象","关键词","状态","关联","复核动作"
 "A03-01","TP 前向","稀疏注意力聚合头时报接口缺失","all_gather_single|gather_teacher_heads","归档兼容，主线已有实现","HP bbf2dee1","核对 torch 与 HP 版本。TP>1 对照 all_gather_tensor，检查原进程组及 wait_tensor。"
-"A03-02","加载分片","CPU 到 NPU 分片复制，区分源和目标步幅","CheckAutoH2D|Need to call Tensor.to first|The tensor device address type is 1","单卡14/14，八卡加载摘要一致","MS #1114 / #1115","先核实 copy_、CPU 源、NPU 目标及步幅，同设备和连续写对照。仅报 Dispatch 不足以合并。"
+"A03-02","加载分片","CPU 到 NPU 分片复制，区分源和目标步幅","CheckAutoH2D|Need to call Tensor.to first|The tensor device address type is 1","单卡14/14，八卡加载摘要一致，门禁通过","MS #1114 / #1115","先核实 copy_、CPU 源、NPU 目标及步幅，同设备和连续写对照。仅报 Dispatch 不足以合并。"
 "S1-A10","模块导入","distributed.nn 缺少 rpc 绑定","distributed.nn|distributed.rpc","通过","见回归总台账","RPC 通信能力另行验收"
 "S1-N77","确定性","开启确定性访问缺失的 cuDNN","cudnn","通过","见回归总台账","原触发点通过，保留版本说明"
 "S1-N76","断点续训","中断时提前推进 epoch","epoch|data cursor","部分通过","见回归总台账","实测数据游标、优化器及 TP 同步"
