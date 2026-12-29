@@ -249,3 +249,7 @@ KDA 上下文并行 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/11
 ### 2026-12-30 06:32 门禁复核
 
 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 同一提交 5f0e7aeb12b 的 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933) 重跑失败。#921 的 CPU 崩溃未再次报告。本次是 Ascend 910B 单卡 test_func_profiler_mstx_dot_with_schedule_001 超时（1460.509 秒），最后可见 FrameworkParser 仍在第 1/3 阶段。用例未直接调用 MSAdapter 集合通信接口，关联性未证实，不计新增整网问题。
+
+### 12 月 30 日 07:30 门禁跟踪
+
+[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的提交 027a9a96d46 于 12 月 30 日 07:16 通过 [门禁 #932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932)。A03 新增 4 个 PR 中 3 个已通过门禁，#1140 仍待复核，4 个均未合入。
