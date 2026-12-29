@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 06:32（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 07:10（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -22,7 +22,7 @@
 
 1,440 对按 6 组 × 8 卡 × 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。
 
-**当前排查**　[CFG-A02 排查记录](stage2/a02/README.md)。已排队，等待 A01 双路线存档。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
+**当前排查**　[CFG-A02 排查记录](stage2/a02/README.md)。排队已结束，待获取八卡资源生成 A01 存档。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
 
 **A03 组合验证**　[CFG-A03 排查记录](stage2/a03/README.md)。已记录 6 个阻塞点。#1144 单卡 6 组梯度小例通过，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 单卡 10/10 通过。[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 重跑失败 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933)，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的 [#932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932) 仍在运行。组合修复后，八卡从第 5 步恢复，第 6～30 步共 25 步，200 组卡步记录一致。未验证纯主线和性能。A03-01 使用 HP 主线已有的汇总接口。A03-02 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 门禁 #895 已通过，单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致。
 
@@ -139,6 +139,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-30|CFG-A02|A01 预检通过，等待空闲八卡生成成对存档。未计入通过数。|[记录](stage2/a02/README.md)|
 |12-30|A03-05|[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 同一提交 5f0e7aeb12b 的 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933) 重跑失败。#921 的 CPU 崩溃未再次报告。本次是 Ascend 910B 单卡 test_func_profiler_mstx_dot_with_schedule_001 超时（1460.509 秒），最后可见 FrameworkParser 仍在第 1/3 阶段。用例未直接调用 MSAdapter 集合通信接口，关联性未证实，不计新增整网问题。|[记录](stage2/a03/README.md)|
 |12-30|CFG-A02|八卡持续被占用，前两次等待退出码为 75，未启动训练，也没有生成存档。在独立目录继续等卡，A01 首条路线最晚于服务器时间 07:00 启动。|[记录](stage2/a02/README.md)|
+|12-30|CFG-A02|八卡持续占用，三轮排队均以 75 退出，最后一轮于服务器时间 07:00 结束。A01 未启动训练，未生成第 5 步存档。A02 仅完成配置对照和脚本准备，尚无精度结论。未发现可归因于产品的新问题。|[记录](stage2/a02/README.md)|
 
 ## 八、维护规则
 
