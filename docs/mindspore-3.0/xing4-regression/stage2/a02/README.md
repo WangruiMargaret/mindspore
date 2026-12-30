@@ -1,6 +1,6 @@
 # CFG-A02 · 129/adamw/joint
 
-2026-12-30 20:58　第四轮复现，单卡定位空输入矩阵乘法梯度缺失，待整网对照。
+2026-12-30 21:17　PR #1229 单卡通过，待八卡复验。
 
 负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
 
@@ -97,4 +97,12 @@ PTA 返回与权重同形的全零梯度，MS 返回 None。mm、matmul、带转
 
 MindSpore 的 mindspore/ccsrc/frontend/expander/grad/grad_math_ops.cc 中 MatMulExt 空输入分支对非空权重调用 OutZeros(w)。mindspore/ccsrc/pynative/backward/op_grad/func_builder.cc 中 FuncBuilder::OutZeros 对普通张量返回 kNone。最新 next_gen 源码仍有该逻辑，尚未在最新构建上实测。
 
-建议仅在 MatMulExt 空输入且需要梯度时显式生成对应形状的零梯度，覆盖左右操作数、单侧求导及非空对照。不要全局修改 OutZeros 或对所有未用参数强行补零。第五轮仅在独立实验中将两个空输入矩阵乘法替换为等价 linear，复验能否通过第 20 步及后续至第 30 步的精度。正式修复仍需单独验证。
+建议仅在 MatMulExt 空输入且需要梯度时显式生成对应形状的零梯度，覆盖左右操作数、单侧求导及非空对照。不要全局修改 OutZeros 或对所有未用参数强行补零。原计划用 linear 做临时对照，后改为直接验证正式修复。
+
+### A02-01 · 正式修复已提交，待整网验证
+
+Issue [#1228](https://github.com/mindspore-ai/mindspore/issues/1228)，PR [#1229](https://github.com/mindspore-ai/mindspore/pull/1229)。基线 next_gen 123b7ce8adb，提交 4db5a4956bc。与 D05 的 matmul(out=) 返回对象问题不同，作为独立自动求导缺陷跟踪。
+
+MatMulExt 空输入分支只为需要梯度的操作数按形状和数据类型构造零张量。单侧求导时原输入数据可能已经释放，因此避免调用需要读取设备地址的 ZerosLike。未改动 FSDP、通信算法或非空矩阵乘法。
+
+增量编译并重新链接前端库。新增 9 个单卡用例，修复前 4 个失败，修复后 9 个通过。完整 test_backward.py 通过 49/49。Issue 示例的权重梯度从 None 变为 2 × 3 全零张量。

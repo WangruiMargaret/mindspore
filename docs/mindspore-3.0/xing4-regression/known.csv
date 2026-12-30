@@ -33,4 +33,4 @@
 "A03-04","EP 分发","不均匀分片列表交换缺少进程组方法","ProcessGroup.*has no attribute.*alltoall|_EPAllToAllUneven","复用 #1099 已越过原报错","MS #1064 / #1099","检查 ProcessGroup.alltoall 和 AllToAllOptions.asyncOp，区分列表式与单张量接口。"
 "A03-05","DSA TP 汇总","all_gather_tensor 在返回前访问缺失的分发查询","_get_dispatch_mode|_maybe_wrap_tensor","CPU 33/33，整网进入反向","MS #1139 / #1140（门禁 #933 性能分析用例超时）","先确认底层已注册通信，再检查包装能力和等待次数，不能直接返回未等待的张量。"
 "A03-06","掩码赋值","交叉熵反向忽略标签置零报混合设备","DistributedCrossEntropyFunction|ignore_indices_expanded|_compute_cross_entropy_gradient","单卡10项通过，联合续训至30步一致","MS #1144 / #1146（门禁 #932 通过）","检查目标和布尔掩码位置，对照 Python 标量和同设备同类型零维张量。单凭 Dispatch 不合并。"
-"A02-01","自动求导","空输入矩阵乘法缺少权重梯度，联合并行续训第 20 步阻塞","MatMulExt|OutZeros|EI0002|TASK_NOTIFY_WAIT|reduce_scatter_tensor","八卡四次复现，单卡可复现","待验证","验证空输入两侧梯度与 PTA 一致后重跑整网。"
+"A02-01","自动求导","空输入矩阵乘法缺少权重梯度，联合并行续训第 20 步阻塞","MatMulExt|OutZeros|EI0002|TASK_NOTIFY_WAIT|reduce_scatter_tensor","八卡四次复现，单卡可复现","待验证","MS #1228 / PR #1229 单卡通过，待八卡复验。"

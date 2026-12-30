@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 20:58（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 21:17（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -17,12 +17,12 @@
 |专项一 · 历史核查|172 条建档，含 155 条功能等记录、17 条性能记录|15 条复现及 5 条新增观察中，2 条原范围通过，18 条跟踪|
 |专项二 · 整网|6 组 × 2 路线 × 30 步，合计 360 个训练步，1,440 对卡步记录|6 组计时已复测，吞吐为 PTA 的 78.22%～93.36%。33 份中 A03 组合验证已通过，A01 通过，A02 正在复验|
 |断点续训|5 组做过恢复对照，4 组第 6 步通过，AttnRes 数值对齐至第 30 步|AttnRes 严格状态键待新存档复验，Host EP1 待测|
-|专项二 · 提交|原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 4 个 Issue 和 4 个正式 PR|合计 9 个 Issue、9 个 PR。原有 5 项见下表，A03 单独跟踪|
+|专项二 · 提交|原 5 份配置 5 组，A03 另增 4 组，A02 另增 1 组|合计 10 个 Issue、10 个正式 PR。A03 详见独立记录|
 |交接与分工|专项一两位新人各 6 项。33 份配置建议由负责人、新人 A、新人 B 分别主责 10、12、11 份|A03 由负责人先行诊断，已完成两位新人首批 5 份预检|
 
 1,440 对按 6 组 × 8 卡 × 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。
 
-**当前排查**　[CFG-A02 排查记录](stage2/a02/README.md)。A01 双路线 30 步通过，A02 第 6 步对照通过，MS 四次在第 20 步阻塞，空输入矩阵乘法缺少权重梯度，rank 3 少两次 ReduceScatter，之前 112 对卡步一致。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
+**当前排查**　[CFG-A02 排查记录](stage2/a02/README.md)。A01 双路线 30 步通过，A02 第 6 步对照通过，MS 四次在第 20 步阻塞，空输入矩阵乘法缺少权重梯度，rank 3 少两次 ReduceScatter，之前 112 对卡步一致。PR [#1229](https://github.com/mindspore-ai/mindspore/pull/1229) 单卡通过，待八卡复验。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
 
 **A03 组合验证**　[CFG-A03 排查记录](stage2/a03/README.md)。已记录 6 个阻塞点。#1144 单卡 6 组梯度小例通过，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 单卡 10/10 通过。[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 重跑失败 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933)，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的 [#932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932) 已通过。组合修复后，八卡从第 5 步恢复，第 6～30 步共 25 步，200 组卡步记录一致。未验证纯主线和性能。A03-01 使用 HP 主线已有的汇总接口。A03-02 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 门禁 #895 已通过，单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致。
 
@@ -69,6 +69,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 
 |仓库与目标分支|关联项|改动|Issue|PR|状态|门禁或下一步|
 |---|---|---|---|---|---|---|
+|MS · next_gen|A02-01|空矩阵梯度|[#1228](https://github.com/mindspore-ai/mindspore/issues/1228)|[#1229](https://github.com/mindspore-ai/mindspore/pull/1229)|已提交|单卡通过，待八卡复验|
 |MS · next_gen|S2-02|融合反向|[#1046](https://github.com/mindspore-ai/mindspore/issues/1046)|[#1048](https://github.com/mindspore-ai/mindspore/pull/1048)|已合入|[816 通过](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816)|
 |MS · next_gen|S2-05|重复告警|[#1091](https://github.com/mindspore-ai/mindspore/issues/1091)|[#1092](https://github.com/mindspore-ai/mindspore/pull/1092)|已合入|核实整网收益|
 |MS · next_gen|S2-04a/b|CPU 初始化、梯度回传|[#1101](https://github.com/mindspore-ai/mindspore/issues/1101)|[#1102](https://github.com/mindspore-ai/mindspore/pull/1102)|待合入|[862 通过](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/862)|
@@ -153,6 +154,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-30|A02-01|三次阻塞于第 20 步，第三轮捕获 rank 3 少两次 ReduceScatter。|[证据](stage2/a02/README.md)|
 |12-30|CFG-A01|组合修复下精度通过，三类告警待核对，其中 4,270 条读回告警与空分片采集次数相符。未新增缺陷。|[逐卡核对](stage2/a02/README.md)|
 |12-30|A02-01|第四轮定位到空输入矩阵乘法缺少权重梯度。单卡可复现，待整网对照。|[复现与证据](stage2/a02/README.md)|
+|12-30|A02-01|提交 [#1229](https://github.com/mindspore-ai/mindspore/pull/1229)，新增用例 9/9，完整反向测试文件 49/49。|[验证](stage2/a02/README.md)|
 
 ## 八、维护规则
 
