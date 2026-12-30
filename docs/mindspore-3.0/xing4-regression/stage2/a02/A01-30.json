@@ -1,0 +1,25 @@
+{
+  "case": "129/adamw/fsdp8",
+  "end": 30,
+  "rank_steps": 240,
+  "counts": {
+    "topology": 240,
+    "inputs": 240,
+    "layer_keys": 8,
+    "layers": 56,
+    "training/foundation_loss": 240,
+    "training/foundation_loss/mtp": 240,
+    "training/router_aux_loss": 240,
+    "training/grad_norm": 240,
+    "training/lr": 240,
+    "init": 1408,
+    "gradient": 42240,
+    "bits": 240,
+    "weight": 42240,
+    "optimizer": 11264,
+    "router": 2400
+  },
+  "mismatches": {},
+  "samples": [],
+  "matched_collected_fields": true
+}

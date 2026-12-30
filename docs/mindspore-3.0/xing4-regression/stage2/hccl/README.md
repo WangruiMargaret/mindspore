@@ -4,13 +4,29 @@
 
 [当前提交 c60d42d6a40](https://github.com/mindspore-ai/mindspore/commit/c60d42d6a400f2ec565d8f84c0d62c7d32beec18) 仅保留 MSAdapter 环境变量和导入测试，27 项通过。调度器动态库与基线字节一致。未设置 HCCL_ALGO，指定有效作业表复跑 BASE01，八卡 30 步退出码 0。RANK、RANK_ID、get_rank() 和训练 rank 逐卡一致。与相同输入清单、相同表的 PTA 记录相比，240 个微批及五项指标全部一致。[逐步结果](adapter-only-30.json)
 
+### 启动器对照与环境变化
+
+上午 10:41 复查时系统拓扑仍声明 CLOS。随后系统拓扑文件发生变化，服务器文件修改时间为 11:20。复查时 8 张卡均只声明机内层，其内容与原作业表的机内层一致。验证过程未修改系统配置。拆分版的成功不能单独用来量化环境变量修复的贡献。
+
+每卡 33,554,432 个 BF16 元素，默认算法，验证全局组和子组 AllGather、ReduceScatter。
+
+|启动方式|条件|结果|
+|---|---|---|
+|torchrun + MSAdapter|八卡，正序表|16/16 组逐元素检查通过|
+|torchrun + MSAdapter|物理 4～7，反序表，脚本把 rank 0～3 分别绑定至逻辑卡 3～0|8/8 通过，各进程 RANK、RANK_ID、get_rank() 一致|
+|msrun 原调度器|物理 4～7，正序表|8/8 通过|
+|msrun 原调度器|同一批卡，使用前述反序表|4/4 worker 通信初始化失败|
+|torchrun + MSAdapter|物理 4～7，不提供作业表|当前系统拓扑下 8/8 通过|
+
+msrun 的两次调度器日志均提示 HOST_IP 查找失败并跳过重排。正序默认分配恰好吻合，反序时不吻合。现场 torchrun 只需保留路径。若需支持反序 msrun，应单独明确启动器的设备绑定契约，验证容器内外编号及全局 rank 一致性。不能据此推断必须由 Scheduler 解析 HCCL 版本。
+
 原现场 torchrun 路线无需调度器自动重排。下文 9f397fe 的映射实现、测试及门禁仅代表历史组合版本。
 
 2026-12-29 · [Issue #1105](https://github.com/mindspore-ai/mindspore/issues/1105) · [PR #1106](https://github.com/mindspore-ai/mindspore/pull/1106) · [修复提交 9f397fe61f1](https://github.com/mindspore-ai/mindspore/commit/9f397fe61f162909c72f27923681140b04d3cfb1)
 
 [总台账](../../README.md) · [整网矩阵](../README.md)
 
-## 八卡 FSDP8 复验
+## 历史组合版 · 八卡 FSDP8 复验
 
 **默认算法八卡双路线 3 步通过，30 步待本轮 PTA 对照。** BASE01 使用 six-layer/adamw-bias-off/fsdp8，两侧提供有效的单机作业拓扑表，未强制指定 Mesh。历史对照沿用此前 PTA Mesh 数据。
 
