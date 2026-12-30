@@ -1,0 +1,19 @@
+{
+  "equal": {
+    "restore_w5": 2128,
+    "restore_opt5": 24128,
+    "trace": 248,
+    "g": 32984,
+    "w": 32984,
+    "bits": 248,
+    "rows": 496,
+    "host-w": 496,
+    "continuity_trace": 400,
+    "continuity_g": 2128,
+    "continuity_w": 2128,
+    "continuity_bits": 16,
+    "continuity_opt": 24128
+  },
+  "mismatch_groups": 0,
+  "examples": []
+}
