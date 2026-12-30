@@ -1,5 +1,11 @@
 # 专项二 · 默认 HCCL 大消息超时与 Rank Table 回归
 
+## 12 月 30 日 · #1106 拆分后复验
+
+[当前提交 c60d42d6a40](https://github.com/mindspore-ai/mindspore/commit/c60d42d6a400f2ec565d8f84c0d62c7d32beec18) 仅保留 MSAdapter 环境变量和导入测试，27 项通过。调度器动态库与基线字节一致。未设置 HCCL_ALGO，指定有效作业表复跑 BASE01，八卡 30 步退出码 0。RANK、RANK_ID、get_rank() 和训练 rank 逐卡一致。与相同输入清单、相同表的 PTA 记录相比，240 个微批及五项指标全部一致。[逐步结果](adapter-only-30.json)
+
+原现场 torchrun 路线无需调度器自动重排。下文 9f397fe 的映射实现、测试及门禁仅代表历史组合版本。
+
 2026-12-29 · [Issue #1105](https://github.com/mindspore-ai/mindspore/issues/1105) · [PR #1106](https://github.com/mindspore-ai/mindspore/pull/1106) · [修复提交 9f397fe61f1](https://github.com/mindspore-ai/mindspore/commit/9f397fe61f162909c72f27923681140b04d3cfb1)
 
 [总台账](../../README.md) · [整网矩阵](../README.md)
