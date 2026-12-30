@@ -1,6 +1,6 @@
 # CFG-A02 · 129/adamw/joint
 
-2026-12-30 20:30　首步通过，MS 第 20 步连续三轮阻塞，定位到通信序列差异。
+2026-12-30 20:58　第四轮复现，单卡定位空输入矩阵乘法梯度缺失，待整网对照。
 
 负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
 
@@ -64,3 +64,37 @@ item() 和 InplaceCopyH2D 是观察到错误的同步点。不能据此修改 DS
 |AsyncDeviceToHost|4,270|仅 rank 3～7，源和目标形状均为 [0]。每卡 14 个 hc_scale 空分片，初始权重一次，每步梯度、权重各一次，5 × 14 × 61 与告警数相符。关闭精度采集复跑，确认触发条件。|
 |No input device found|626|与 S2-05 同类，按调用栈核对设备选择路径和性能影响。|
 |Resize.cpp:30|240|每卡 30 次，形状从 [4096] 调整到 [0]。采集调用栈，检查输出缓冲区复用。|
+
+### A02-01 · 第四轮定位到空矩阵乘法缺少权重梯度
+
+129/adamw/joint，沿用 A01 第 5 步同路线存档。MS 9ddab0ae2b60 + HP ff1a4ab0 + A03 组合修复，Mesh。第四轮退出码 1。第 20 步 model.layers.4.mlp.experts 第四个微批的前向和重计算观测一致。
+
+|rank|0|1|2|3|4|5|6|7|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|专家输入行数|5339|2853|8192|0|3971|4221|4701|3491|
+|两组权重均有梯度|是|是|是|否|是|是|是|是|
+
+rank 3 前三个微批为 4118、4254、4247 行。第四个微批为 0 行时，gate_up_proj、down_proj 参数与缓冲区存在且需要梯度，当前梯度和累积梯度均为 None。HSDPStateV2 跳过两次归约。rank 3 的 ReduceScatter 调用数为 621，其余各 623，通信序列不一致。
+
+#### 单卡最小复现
+
+在 Ascend 分别启动 PTA 和 MSAdapter 进程。MS 路线先导入 mindspore，执行 ms.set_device("Ascend", 0) 并导入 mindspore.msadapter。PTA 路线先导入 torch_npu。两条路线执行相同代码。
+
+```python
+import torch
+
+x = torch.ones((0, 64), device="npu:0", dtype=torch.bfloat16, requires_grad=True)
+w = torch.ones((64, 64), device="npu:0", dtype=torch.bfloat16, requires_grad=True)
+(x @ w).sum().backward()
+print(w.grad is None)
+if w.grad is not None:
+    print(w.grad.shape, w.grad.abs().sum().item())
+```
+
+PTA 返回与权重同形的全零梯度，MS 返回 None。mm、matmul、带转置和索引的用例也复现。单卡双投影用例改为 1 行输入后均有非零梯度。空输入改用等价 linear 时两路线均有全零权重梯度。
+
+#### 源码与修复建议
+
+MindSpore 的 mindspore/ccsrc/frontend/expander/grad/grad_math_ops.cc 中 MatMulExt 空输入分支对非空权重调用 OutZeros(w)。mindspore/ccsrc/pynative/backward/op_grad/func_builder.cc 中 FuncBuilder::OutZeros 对普通张量返回 kNone。最新 next_gen 源码仍有该逻辑，尚未在最新构建上实测。
+
+建议仅在 MatMulExt 空输入且需要梯度时显式生成对应形状的零梯度，覆盖左右操作数、单侧求导及非空对照。不要全局修改 OutZeros 或对所有未用参数强行补零。第五轮仅在独立实验中将两个空输入矩阵乘法替换为等价 linear，复验能否通过第 20 步及后续至第 30 步的精度。正式修复仍需单独验证。

@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172f45;font:15px/1.7 "Microsoft YaHei",sans-serif}main,nav{width:min(1500px,96%);margin:auto}main{padding:26px 0 60px}header{padding:26px 32px;color:#fff;background:linear-gradient(120deg,#103354,#106769);border-radius:14px}header div{letter-spacing:2px;color:#a5f1e0;font-size:12px}h1{font-size:clamp(22px,3vw,34px);margin:4px 0}h2{font-size:21px;margin:34px 0 12px;scroll-margin-top:74px}p{margin:12px 2px}a{color:#0865aa;text-underline-offset:3px}nav{position:sticky;top:0;background:#fff;display:flex;gap:22px;overflow-x:auto;padding:14px;box-shadow:0 1px 4px #132d4312;z-index:3}nav a{white-space:nowrap;text-decoration:none;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e2eaf0;vertical-align:top;min-width:90px}th{background:#e8eff6;white-space:nowrap;color:#36556c;position:sticky;top:0}td:first-child{font-weight:bold;color:#123e5d;white-space:nowrap}td:nth-last-child(2){min-width:148px}tr:hover{background:#f3fafb}.scroll{overflow:auto;max-height:72vh}.panel{background:white;border:1px solid #dfe7ef;border-radius:12px;overflow:hidden}.controls{display:flex;align-items:center;gap:12px;padding:12px;flex-wrap:wrap}input,button,select{border:1px solid #ccdbe4;border-radius:6px;background:white;padding:8px 11px;font:inherit;font-size:13px;color:#153953}input{width:235px}button{cursor:pointer}output{font-size:13px;color:#4b677a;margin-left:auto}td span{white-space:nowrap;border-radius:4px;font-size:13px;padding:4px 7px}.done{color:#046050;background:#daf5ec}.alert{color:#973912;background:#ffeadb}.open{color:#284e96;background:#e9efff}#s3+.panel table, #s6+.panel table{min-width:1150px}td:has(span){width:1%}td a{white-space:nowrap}@media print{nav,.controls{display:none}body{background:white}.scroll{max-height:none;overflow:visible}tr{break-inside:avoid}td,th{padding:4px;min-width:0!important;white-space:normal!important}table{min-width:0!important;font-size:10px}th{position:static}td span{font-size:10px;white-space:normal}@page{size:A3 landscape;margin:12mm}}
 </style></head><body><nav><a href="#s1">本轮汇报</a><a href="#s2">当前优先级</a><a href="#s3">专项二 &#183; 六类问题进度</a><a href="#s4">专项二 &#183; 八卡实验矩阵</a><a href="#s5">专项二 &#183; Issue 和正式 PR</a><a href="#s6">专项一 &#183; 20 条重点记录</a><a href="#s7">追加记录</a><a href="#s8">维护规则</a></nav><main><header><div>XING4　 /　 MS 3.0　 /　 PTA</div><h1>Xing4 双框架回归总台账</h1></header>
-<p>更新于 2026-12-30 20:30（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
+<p>更新于 2026-12-30 20:58（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
 <p><a href="stage1/README.md">专项一复验</a> &#183; <a href="stage2/README.md">专项二整网</a> &#183; <a href="stage2/hccl/README.md">默认 HCCL</a> &#183; <a href="stage2/host/README.md">Host EP1</a> &#183; <a href="stage2/attnres/README.md">AttnRes 续训</a></p>
 <p>&gt; 本分支保留汇总、逐项结果与对比数据。离线查看交互看板时，请下载本目录并用浏览器打开 dashboard.html。原始训练日志、样本与机器配置单独保存。</p>
 <p><a href="known.csv">查重索引</a> &#183; <a href="coverage.csv">受影响配置与复验</a>。先按阶段和关键接口查重，同一根因只由一人定位。其他人保留本配置复验记录。索引含历史观察，不能将行数当作新增缺陷数。</p>
@@ -40,7 +40,7 @@
 </tr>
 </tbody></table></div></div>
 <p>1,440 对按 6 组 &#215; 8 卡 &#215; 30 步计算，同卡同步的 PTA 与 MS3.0 计为一对。360 步只统计已通过的连续训练，不包含预热、计时、续训、失败重跑或微用例。问题数、工作项、卡步和 PR 各自统计。</p>
-<p><strong>当前排查</strong>　<a href="stage2/a02/README.md">CFG-A02 排查记录</a>。A01 双路线 30 步通过，A02 第 6 步对照通过，MS 三次在第 20 步阻塞，rank 3 少两次 ReduceScatter，之前 112 对卡步一致。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。</p>
+<p><strong>当前排查</strong>　<a href="stage2/a02/README.md">CFG-A02 排查记录</a>。A01 双路线 30 步通过，A02 第 6 步对照通过，MS 四次在第 20 步阻塞，空输入矩阵乘法缺少权重梯度，rank 3 少两次 ReduceScatter，之前 112 对卡步一致。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。</p>
 <p><strong>A03 组合验证</strong>　<a href="stage2/a03/README.md">CFG-A03 排查记录</a>。已记录 6 个阻塞点。#1144 单卡 6 组梯度小例通过，<a href="https://github.com/mindspore-ai/mindspore/pull/1146">PR #1146</a> 单卡 10/10 通过。<a href="https://github.com/mindspore-ai/mindspore/pull/1140">PR #1140</a> 重跑失败 <a href="https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933">#933</a>，<a href="https://github.com/mindspore-ai/mindspore/pull/1146">PR #1146</a> 的 <a href="https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932">#932</a> 已通过。组合修复后，八卡从第 5 步恢复，第 6～30 步共 25 步，200 组卡步记录一致。未验证纯主线和性能。A03-01 使用 HP 主线已有的汇总接口。A03-02 <a href="https://github.com/mindspore-ai/mindspore/pull/1115">PR #1115</a> 门禁 #895 已通过，单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 <a href="https://github.com/mindspore-ai/mindspore/pull/1133">PR #1133</a>，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 <a href="https://github.com/mindspore-ai/mindspore/issues/1139">Issue #1139</a> 和 <a href="https://github.com/mindspore-ai/mindspore/pull/1140">PR #1140</a>，CPU 33/33 通过。反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。<a href="https://github.com/mindspore-ai/mindspore/issues/1144">Issue #1144</a> 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致。</p>
 <h2 id="s2">二、当前优先级</h2>
 <div class="panel" data-column="-1"><div class="controls"><input type="search" placeholder="查编号、配置、关键词" aria-label="筛选当前表"><select aria-label="按进展筛选"><option value="">全部状态</option></select><output></output><button type="button">清除筛选</button></div><div class="scroll"><table><thead><tr>
@@ -781,6 +781,12 @@
 <td>CFG-A01</td>
 <td>组合修复下精度通过，三类告警待核对，其中 4,270 条读回告警与空分片采集次数相符。未新增缺陷。</td>
 <td><a href="stage2/a02/README.md">逐卡核对</a></td>
+</tr>
+<tr>
+<td>12-30</td>
+<td>A02-01</td>
+<td>第四轮定位到空输入矩阵乘法缺少权重梯度。单卡可复现，待整网对照。</td>
+<td><a href="stage2/a02/README.md">复现与证据</a></td>
 </tr>
 </tbody></table></div></div>
 <h2 id="s8">八、维护规则</h2>
