@@ -1,0 +1,22 @@
+{
+  "equal": {
+    "replay_w6": 1280,
+    "replay_g6": 1280,
+    "replay_opt6": 14688,
+    "replay_bits6": 8,
+    "restore_w5": 2560,
+    "restore_opt5": 29376,
+    "trace": 440,
+    "g": 70400,
+    "w": 70400,
+    "bits": 440,
+    "optimizer": 749088,
+    "continuity_trace": 400,
+    "continuity_g": 64000,
+    "continuity_w": 64000,
+    "continuity_bits": 400,
+    "continuity_opt": 734400
+  },
+  "mismatch_groups": 0,
+  "examples": []
+}
