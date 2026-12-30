@@ -1,0 +1,7 @@
+{
+  "default": 18,
+  "default_reset": 3,
+  "explicit": 18,
+  "explicit_reset": 3,
+  "same_seed_matches": 6
+}
