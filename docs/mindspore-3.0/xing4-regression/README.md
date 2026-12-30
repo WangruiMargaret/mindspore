@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 10:24（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 10:35（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -46,7 +46,7 @@
 |S2-03|断点续训|P1 · 已提 PR|BASE04|第 5 步存档恢复后每卡多 4 个全零矩|首层两参数未参与计算，恢复预建了状态。HP #2201 给新存档增加标记。146 项测试通过，48 份历史快照离线核对|用新版本重新保存，再从第 6 步跑到第 30 步。逐卡校验全部状态键及数值|[复验](stage2/attnres/README.md)|
 |S2-04a|Host EP1|P1 · 已提 PR|BASE06|CPU normal_ 生成器初始化失败|#1102 修正 CPU 随机状态传递，4096 × 256 分块 12/12 一致|合入后复测默认与显式生成器，另查小形状边界|[报告](stage2/host/README.md)|
 |S2-04b|Host EP1|P1 · 已提 PR|BASE06|CPU 表跨设备拷贝反向异常|#1102 修复梯度回传，去掉临时规避后 CPU 行梯度 480/480 一致|补第 5 步存档恢复与性能计时。专项一 NEW-02 仍独立验收|[数据](stage2/host/result87.json)|
-|S2-04c|Host EP1|P2 · 待定位|CPU 小张量|normal_ 采样末位差异|84 组中 67 组一致。小形状、标准差 0.02 时最大绝对差约 3.73×10⁻⁹|追踪标量精度传递及舍入，保持原精度标准|[采样](stage2/host/native-checks.json)|
+|S2-04c|Host EP1|P2 · 已定位舍入差异|CPU 小张量|normal_ 采样末位差异|84 组中 67 组一致。小形状、标准差 0.02 时最大绝对差约 3.73×10⁻⁹|补测 9,216 个值，319 个不一致。仅 PTA 侧预先舍入标准差后差异清零，原输入待修复|[采样](stage2/host/native-checks.json)|
 |S2-05|设备分发|已合入|BASE01～05、T1|默认设备重复告警 NET-03|#1092 双线程对照告警 400 → 2，设备选择前后均 600/600 正确|只关闭重复告警，提速收益转 S2-06|[对照](stage2/README.md)|
 |S2-06|整网性能|P1 · 待复测|BASE01～05|吞吐比 83.28%～89.95%|mHC-201 最低。mHC 与 Engram 第 34、36 步波动，Engram 的 PTA 第 39 步异常偏慢|锁定版本、输入和卡组，先复测 PTA，再采集慢步和告警优化前后耗时|[明细](stage2/curves.csv)|
 
@@ -142,6 +142,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-30|CFG-A02|八卡持续占用，三轮排队均以 75 退出，最后一轮于服务器时间 07:00 结束。A01 未启动训练，未生成第 5 步存档。A02 仅完成配置对照和脚本准备，尚无精度结论。未发现可归因于产品的新问题。|[记录](stage2/a02/README.md)|
 |12-30|A03-06 门禁|[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的提交 027a9a96d46 于 12 月 30 日 07:16 通过 [门禁 #932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932)。A03 新增 4 个 PR 中 3 个已通过门禁，#1140 仍待复核，4 个均未合入。|[复验记录](stage2/a03/README.md)|
 |12-30|S2-01|BASE01 使用有效作业拓扑表，未设置 HCCL_ALGO。PTA 和 MS 各 8 卡完成 30 步，输入清单相同，240/240 个微批匹配，基础损失、MTP 损失、路由辅助损失、梯度范数和学习率各 240/240 一致，最大绝对差均为 0。未采集梯度和权重分片。|[实测数据](stage2/hccl/default30.json)|
+|12-30|S2-04c|CPU 标准差精度四组对照完成，原输入差异保留。|[采样复验](stage2/host/README.md)|
 
 ## 八、维护规则
 
