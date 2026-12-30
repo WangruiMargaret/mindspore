@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 07:30（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 10:24（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -15,7 +15,7 @@
 |维度|已完成的工作|仍需跟踪|
 |---|---|---|
 |专项一 · 历史核查|172 条建档，含 155 条功能等记录、17 条性能记录|15 条复现及 5 条新增观察中，2 条原范围通过，18 条跟踪|
-|专项二 · 整网|6 组 × 2 路线 × 30 步，合计 360 个训练步，1,440 对卡步记录|已完成 5 组独立计时，Host EP1 待补。33 份中 A03 已启动，另 32 份尚未启动|
+|专项二 · 整网|6 组 × 2 路线 × 30 步，合计 360 个训练步，1,440 对卡步记录|已完成 5 组独立计时，Host EP1 待补。33 份中 A03 组合验证已通过，A02 及其前置 A01 尚未训练|
 |断点续训|5 组做过恢复对照，4 组第 6 步通过，AttnRes 数值对齐至第 30 步|AttnRes 严格状态键待新存档复验，Host EP1 待测|
 |专项二 · 提交|原 5 份配置有 5 个 Issue 和 5 个 PR，A03 另增 4 个 Issue 和 4 个正式 PR|合计 9 个 Issue、9 个 PR。原有 5 项见下表，A03 单独跟踪|
 |交接与分工|专项一两位新人各 6 项。33 份配置建议由负责人、新人 A、新人 B 分别主责 10、12、11 份|A03 由负责人先行诊断，已完成两位新人首批 5 份预检|
@@ -30,8 +30,8 @@
 
 |顺序|任务|本次进展|验收条件|
 |---|---|---|---|
-|P0|默认 HCCL|有效拓扑表下，八卡双路线 3 步已对齐，MS 30 步与历史 PTA Mesh 数值一致，PTA 30 步排队窗口已结束，待补跑|有效作业拓扑、不设 HCCL_ALGO，八卡先 3 步再 30 步。自动拓扑单独验证|
-|P1|Host EP1|已通过八卡连续训练，排在 HCCL 通过之后|恢复第 5 步，核对 CPU 稀疏状态，独立预热 10 步并计时 30 步|
+|P0|默认 HCCL|有效作业表下，八卡双路线 30 步对照已通过|有效作业拓扑、不设 HCCL_ALGO，八卡先 3 步再 30 步。自动拓扑单独验证|
+|P1|Host EP1|连续训练通过，补测遇到 5、6 号卡通信端口冲突，等待连续空闲窗口|恢复第 5 步，核对 CPU 稀疏状态，独立预热 10 步并计时 30 步|
 |P1|AttnRes 续训|主线最小复现、修复及离线回放已完成|重新保存和加载，6～30 步不再出现额外状态，真实缺失仍报错|
 |P1|性能与统一版本|优先 mHC-201、Engram-small|固定卡组与输入，复测慢步和告警收益，最后按统一版本复验 6 组|
 
@@ -41,7 +41,7 @@
 
 |编号|类别|进展|范围|问题|证据与处理|下一步|资料|
 |---|---|---|---|---|---|---|---|
-|S2-01|通信|P0 · 待 30 步对照|BASE01、T1|默认 HCCL 大消息超时|原生 AllGather、ReduceScatter 均复现。CLOS 平面未连通，框架又丢弃作业拓扑表。#1106 修正保留和映射，四卡及八卡双路线 3 步均通过，八卡 24 个微批及 5 项指标一致|完成本轮八卡 PTA 30 步并与 MS 逐项比对。另验机器自动拓扑|[定位记录](stage2/hccl/README.md)|
+|S2-01|通信|指定作业表通过|BASE01、T1|默认 HCCL 大消息超时|原生 AllGather、ReduceScatter 均复现。CLOS 平面未连通，框架又丢弃作业拓扑表。#1106 修正保留和映射，四卡及八卡双路线 3 步均通过，八卡 24 个微批及 5 项指标一致|八卡默认算法 30 步双路线 240/240 微批及五项指标已对齐。自动拓扑和 T1 另验|[定位记录](stage2/hccl/README.md)|
 |S2-02|自动求导|已合入|BASE04|AttnRes 融合反向缺失|#1048 补一阶反向，梯度、更新权重摘要各 38,400/38,400 一致|在统一版本复验，续训另记 S2-03|[曲线](stage2/AttnRes.html)|
 |S2-03|断点续训|P1 · 已提 PR|BASE04|第 5 步存档恢复后每卡多 4 个全零矩|首层两参数未参与计算，恢复预建了状态。HP #2201 给新存档增加标记。146 项测试通过，48 份历史快照离线核对|用新版本重新保存，再从第 6 步跑到第 30 步。逐卡校验全部状态键及数值|[复验](stage2/attnres/README.md)|
 |S2-04a|Host EP1|P1 · 已提 PR|BASE06|CPU normal_ 生成器初始化失败|#1102 修正 CPU 随机状态传递，4096 × 256 分块 12/12 一致|合入后复测默认与显式生成器，另查小形状边界|[报告](stage2/host/README.md)|
@@ -71,9 +71,9 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |---|---|---|---|---|---|---|
 |MS · next_gen|S2-02|融合反向|[#1046](https://github.com/mindspore-ai/mindspore/issues/1046)|[#1048](https://github.com/mindspore-ai/mindspore/pull/1048)|已合入|[816 通过](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/816)|
 |MS · next_gen|S2-05|重复告警|[#1091](https://github.com/mindspore-ai/mindspore/issues/1091)|[#1092](https://github.com/mindspore-ai/mindspore/pull/1092)|已合入|核实整网收益|
-|MS · next_gen|S2-04a/b|CPU 初始化、梯度回传|[#1101](https://github.com/mindspore-ai/mindspore/issues/1101)|[#1102](https://github.com/mindspore-ai/mindspore/pull/1102)|待合入|[862 Ascend 910B 冒烟测试中](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/862)|
+|MS · next_gen|S2-04a/b|CPU 初始化、梯度回传|[#1101](https://github.com/mindspore-ai/mindspore/issues/1101)|[#1102](https://github.com/mindspore-ai/mindspore/pull/1102)|待合入|[862 通过](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/862)|
 |MS · next_gen|S2-01|拓扑表与设备映射|[#1105](https://github.com/mindspore-ai/mindspore/issues/1105)|[#1106](https://github.com/mindspore-ai/mindspore/pull/1106)|待合入|[861 通过](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/861)|
-|HP · master|S2-03|续训按需建状态|[#2200](https://github.com/mindspore-ai/hyper-parallel/issues/2200)|[#2201](https://github.com/mindspore-ai/hyper-parallel/pull/2201)|待合入|[3859 Ascend 冒烟测试中](https://log-build.mindspore.cn/job/Hyper-parallel_Github_Gate/3859)|
+|HP · master|S2-03|续训按需建状态|[#2200](https://github.com/mindspore-ai/hyper-parallel/issues/2200)|[#2201](https://github.com/mindspore-ai/hyper-parallel/pull/2201)|待合入|[3859 通过](https://log-build.mindspore.cn/job/Hyper-parallel_Github_Gate/3859)|
 
 ## 六、专项一 · 20 条重点记录
 
@@ -141,6 +141,7 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-30|CFG-A02|八卡持续被占用，前两次等待退出码为 75，未启动训练，也没有生成存档。在独立目录继续等卡，A01 首条路线最晚于服务器时间 07:00 启动。|[记录](stage2/a02/README.md)|
 |12-30|CFG-A02|八卡持续占用，三轮排队均以 75 退出，最后一轮于服务器时间 07:00 结束。A01 未启动训练，未生成第 5 步存档。A02 仅完成配置对照和脚本准备，尚无精度结论。未发现可归因于产品的新问题。|[记录](stage2/a02/README.md)|
 |12-30|A03-06 门禁|[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的提交 027a9a96d46 于 12 月 30 日 07:16 通过 [门禁 #932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932)。A03 新增 4 个 PR 中 3 个已通过门禁，#1140 仍待复核，4 个均未合入。|[复验记录](stage2/a03/README.md)|
+|12-30|S2-01|BASE01 使用有效作业拓扑表，未设置 HCCL_ALGO。PTA 和 MS 各 8 卡完成 30 步，输入清单相同，240/240 个微批匹配，基础损失、MTP 损失、路由辅助损失、梯度范数和学习率各 240/240 一致，最大绝对差均为 0。未采集梯度和权重分片。|[实测数据](stage2/hccl/default30.json)|
 
 ## 八、维护规则
 

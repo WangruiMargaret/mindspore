@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172f45;font:15px/1.7 "Microsoft YaHei",sans-serif}main,nav{width:min(1500px,96%);margin:auto}main{padding:26px 0 60px}header{padding:26px 32px;color:#fff;background:linear-gradient(120deg,#103354,#106769);border-radius:14px}header div{letter-spacing:2px;color:#a5f1e0;font-size:12px}h1{font-size:clamp(22px,3vw,34px);margin:4px 0}h2{font-size:21px;margin:34px 0 12px;scroll-margin-top:74px}p{margin:12px 2px}a{color:#0865aa;text-underline-offset:3px}nav{position:sticky;top:0;background:#fff;display:flex;gap:22px;overflow-x:auto;padding:14px;box-shadow:0 1px 4px #132d4312;z-index:3}nav a{white-space:nowrap;text-decoration:none;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e2eaf0;vertical-align:top;min-width:90px}th{background:#e8eff6;white-space:nowrap;color:#36556c;position:sticky;top:0}td:first-child{font-weight:bold;color:#123e5d;white-space:nowrap}td:nth-last-child(2){min-width:148px}tr:hover{background:#f3fafb}.scroll{overflow:auto;max-height:72vh}.panel{background:white;border:1px solid #dfe7ef;border-radius:12px;overflow:hidden}.controls{display:flex;align-items:center;gap:12px;padding:12px;flex-wrap:wrap}input,button,select{border:1px solid #ccdbe4;border-radius:6px;background:white;padding:8px 11px;font:inherit;font-size:13px;color:#153953}input{width:235px}button{cursor:pointer}output{font-size:13px;color:#4b677a;margin-left:auto}td span{white-space:nowrap;border-radius:4px;font-size:13px;padding:4px 7px}.done{color:#046050;background:#daf5ec}.alert{color:#973912;background:#ffeadb}.open{color:#284e96;background:#e9efff}#s3+.panel table, #s6+.panel table{min-width:1150px}td:has(span){width:1%}td a{white-space:nowrap}@media print{nav,.controls{display:none}body{background:white}.scroll{max-height:none;overflow:visible}tr{break-inside:avoid}td,th{padding:4px;min-width:0!important;white-space:normal!important}table{min-width:0!important;font-size:10px}th{position:static}td span{font-size:10px;white-space:normal}@page{size:A3 landscape;margin:12mm}}
 </style></head><body><nav><a href="#s1">本轮汇报</a><a href="#s2">当前优先级</a><a href="#s3">专项二 &#183; 六类问题进度</a><a href="#s4">专项二 &#183; 八卡实验矩阵</a><a href="#s5">专项二 &#183; Issue 和正式 PR</a><a href="#s6">专项一 &#183; 20 条重点记录</a><a href="#s7">追加记录</a><a href="#s8">维护规则</a></nav><main><header><div>XING4　 /　 MS 3.0　 /　 PTA</div><h1>Xing4 双框架回归总台账</h1></header>
-<p>更新于 2026-12-30 07:30（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
+<p>更新于 2026-12-30 10:24（北京时间） &#183; <a href="dashboard.html">筛选看板</a> &#183; <a href="plan.md">三人方案</a> &#183; <a href="assignments.csv">33 份分工表</a></p>
 <p><a href="stage1/README.md">专项一复验</a> &#183; <a href="stage2/README.md">专项二整网</a> &#183; <a href="stage2/hccl/README.md">默认 HCCL</a> &#183; <a href="stage2/host/README.md">Host EP1</a> &#183; <a href="stage2/attnres/README.md">AttnRes 续训</a></p>
 <p>&gt; 本分支保留汇总、逐项结果与对比数据。离线查看交互看板时，请下载本目录并用浏览器打开 dashboard.html。原始训练日志、样本与机器配置单独保存。</p>
 <p><a href="known.csv">查重索引</a> &#183; <a href="coverage.csv">受影响配置与复验</a>。先按阶段和关键接口查重，同一根因只由一人定位。其他人保留本配置复验记录。索引含历史观察，不能将行数当作新增缺陷数。</p>
@@ -21,7 +21,7 @@
 <tr>
 <td>专项二 &#183; 整网</td>
 <td>6 组 &#215; 2 路线 &#215; 30 步，合计 360 个训练步，1,440 对卡步记录</td>
-<td>已完成 5 组独立计时，Host EP1 待补。33 份中 A03 已启动，另 32 份尚未启动</td>
+<td>已完成 5 组独立计时，Host EP1 待补。33 份中 A03 组合验证已通过，A02 及其前置 A01 尚未训练</td>
 </tr>
 <tr>
 <td>断点续训</td>
@@ -52,13 +52,13 @@
 <tr>
 <td>P0</td>
 <td>默认 HCCL</td>
-<td>有效拓扑表下，八卡双路线 3 步已对齐，MS 30 步与历史 PTA Mesh 数值一致，PTA 30 步排队窗口已结束，待补跑</td>
+<td>有效作业表下，八卡双路线 30 步对照已通过</td>
 <td>有效作业拓扑、不设 HCCL_ALGO，八卡先 3 步再 30 步。自动拓扑单独验证</td>
 </tr>
 <tr>
 <td>P1</td>
 <td>Host EP1</td>
-<td>已通过八卡连续训练，排在 HCCL 通过之后</td>
+<td>连续训练通过，补测遇到 5、6 号卡通信端口冲突，等待连续空闲窗口</td>
 <td>恢复第 5 步，核对 CPU 稀疏状态，独立预热 10 步并计时 30 步</td>
 </tr>
 <tr>
@@ -89,11 +89,11 @@
 <tr>
 <td>S2-01</td>
 <td>通信</td>
-<td><span class="alert">P0 &#183; 待 30 步对照</span></td>
+<td><span class="open">指定作业表通过</span></td>
 <td>BASE01、T1</td>
 <td>默认 HCCL 大消息超时</td>
 <td>原生 AllGather、ReduceScatter 均复现。CLOS 平面未连通，框架又丢弃作业拓扑表。#1106 修正保留和映射，四卡及八卡双路线 3 步均通过，八卡 24 个微批及 5 项指标一致</td>
-<td>完成本轮八卡 PTA 30 步并与 MS 逐项比对。另验机器自动拓扑</td>
+<td>八卡默认算法 30 步双路线 240/240 微批及五项指标已对齐。自动拓扑和 T1 另验</td>
 <td><a href="stage2/hccl/README.md">定位记录</a></td>
 </tr>
 <tr>
@@ -276,7 +276,7 @@
 <td><a href="https://github.com/mindspore-ai/mindspore/issues/1101">#1101</a></td>
 <td><a href="https://github.com/mindspore-ai/mindspore/pull/1102">#1102</a></td>
 <td><span class="open">待合入</span></td>
-<td><a href="https://log-build.mindspore.cn/job/MindSpore_Github_Gate/862">862 Ascend 910B 冒烟测试中</a></td>
+<td><a href="https://log-build.mindspore.cn/job/MindSpore_Github_Gate/862">862 通过</a></td>
 </tr>
 <tr>
 <td>MS &#183; next_gen</td>
@@ -294,7 +294,7 @@
 <td><a href="https://github.com/mindspore-ai/hyper-parallel/issues/2200">#2200</a></td>
 <td><a href="https://github.com/mindspore-ai/hyper-parallel/pull/2201">#2201</a></td>
 <td><span class="open">待合入</span></td>
-<td><a href="https://log-build.mindspore.cn/job/Hyper-parallel_Github_Gate/3859">3859 Ascend 冒烟测试中</a></td>
+<td><a href="https://log-build.mindspore.cn/job/Hyper-parallel_Github_Gate/3859">3859 通过</a></td>
 </tr>
 </tbody></table></div></div>
 <h2 id="s6">六、专项一 &#183; 20 条重点记录</h2>
@@ -715,6 +715,12 @@
 <td>A03-06 门禁</td>
 <td><a href="https://github.com/mindspore-ai/mindspore/pull/1146">PR #1146</a> 的提交 027a9a96d46 于 12 月 30 日 07:16 通过 <a href="https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932">门禁 #932</a>。A03 新增 4 个 PR 中 3 个已通过门禁，#1140 仍待复核，4 个均未合入。</td>
 <td><a href="stage2/a03/README.md">复验记录</a></td>
+</tr>
+<tr>
+<td>12-30</td>
+<td>S2-01</td>
+<td>BASE01 使用有效作业拓扑表，未设置 HCCL_ALGO。PTA 和 MS 各 8 卡完成 30 步，输入清单相同，240/240 个微批匹配，基础损失、MTP 损失、路由辅助损失、梯度范数和学习率各 240/240 一致，最大绝对差均为 0。未采集梯度和权重分片。</td>
+<td><a href="stage2/hccl/default30.json">实测数据</a></td>
 </tr>
 </tbody></table></div></div>
 <h2 id="s8">八、维护规则</h2>
