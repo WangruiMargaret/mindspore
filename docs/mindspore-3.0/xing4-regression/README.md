@@ -1,6 +1,6 @@
 # Xing4 双框架回归总台账
 
-更新于 2026-12-30 21:17（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
+更新于 2026-12-30 21:54（北京时间） · [筛选看板](dashboard.html) · [三人方案](plan.md) · [33 份分工表](assignments.csv)
 
 [专项一复验](stage1/README.md) · [专项二整网](stage2/README.md) · [默认 HCCL](stage2/hccl/README.md) · [Host EP1](stage2/host/README.md) · [AttnRes 续训](stage2/attnres/README.md)
 
@@ -24,7 +24,9 @@
 
 **当前排查**　[CFG-A02 排查记录](stage2/a02/README.md)。A01 双路线 30 步通过，A02 第 6 步对照通过，MS 四次在第 20 步阻塞，空输入矩阵乘法缺少权重梯度，rank 3 少两次 ReduceScatter，之前 112 对卡步一致。PR [#1229](https://github.com/mindspore-ai/mindspore/pull/1229) 单卡通过，待八卡复验。负责人主查，新人 A 互审。A02 与 A03 的联合并行配置相同，除存档路径外，训练配置只改变专家路由偏置开关。A03 已在组合修复下通过，优先用它作对照。
 
-**A03 组合验证**　[CFG-A03 排查记录](stage2/a03/README.md)。已记录 6 个阻塞点。#1144 单卡 6 组梯度小例通过，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 单卡 10/10 通过。[PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140) 重跑失败 [#933](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/933)，[PR #1146](https://github.com/mindspore-ai/mindspore/pull/1146) 的 [#932](https://log-build.mindspore.cn/job/MindSpore_Github_Gate/932) 已通过。组合修复后，八卡从第 5 步恢复，第 6～30 步共 25 步，200 组卡步记录一致。未验证纯主线和性能。A03-01 使用 HP 主线已有的汇总接口。A03-02 [PR #1115](https://github.com/mindspore-ai/mindspore/pull/1115) 门禁 #895 已通过，单卡 14/14，通过八卡恢复检查，权重 1,408/1,408、优化器状态 2,816/2,816 一致。KDA 三接口已提交 [PR #1133](https://github.com/mindspore-ai/mindspore/pull/1133)，单卡 4 组与 PTA 逐元素一致，独立测试 7/7。八卡 MS 前向已进入 EP，8/8 缺少 ProcessGroup.alltoall。复用 #1099 后，MS 8/8 越过 EP 列表分发，在 DSA 的 all_gather_tensor 返回前缺少 _get_dispatch_mode。已提 [Issue #1139](https://github.com/mindspore-ai/mindspore/issues/1139) 和 [PR #1140](https://github.com/mindspore-ai/mindspore/pull/1140)，CPU 33/33 通过。反向已定位到交叉熵忽略标签时的布尔掩码标量赋值。[Issue #1144](https://github.com/mindspore-ai/mindspore/issues/1144) 单卡 3 种掩码均复现。修复后 6 组梯度小例与 CPU 一致。
+**A03 组合验证**　[CFG-A03 排查记录](stage2/a03/README.md)。首轮穿刺完成。组合修复下从 BASE01 第 5 步恢复，第 6～30 步 200 对卡步全部一致。新增 [#1115](https://github.com/mindspore-ai/mindspore/pull/1115)、[#1133](https://github.com/mindspore-ai/mindspore/pull/1133)、[#1140](https://github.com/mindspore-ai/mindspore/pull/1140)、[#1146](https://github.com/mindspore-ai/mindspore/pull/1146) 均已合入，复用的 [#1099](https://github.com/mindspore-ai/mindspore/pull/1099) 尚未合入。纯主线和独立性能尚未验证。
+
+**夜间安排**　八卡优先复验 A02。八卡不足时推进 [D04 缩卡诊断](stage2/d04/README.md)。四卡第 6 步对照通过，PTA 已开始第 6～30 步续训。原八卡配置待验证。
 
 ## 二、当前优先级
 
@@ -155,6 +157,8 @@ BASE02 与 BASE03 共用 six-layer/mhc/fsdp8，独立生成检查点。BASE01、
 |12-30|CFG-A01|组合修复下精度通过，三类告警待核对，其中 4,270 条读回告警与空分片采集次数相符。未新增缺陷。|[逐卡核对](stage2/a02/README.md)|
 |12-30|A02-01|第四轮定位到空输入矩阵乘法缺少权重梯度。单卡可复现，待整网对照。|[复现与证据](stage2/a02/README.md)|
 |12-30|A02-01|提交 [#1229](https://github.com/mindspore-ai/mindspore/pull/1229)，新增用例 9/9，完整反向测试文件 49/49。|[验证](stage2/a02/README.md)|
+|12-30|CFG-A03|新增 4 个 PR 已合入，复用 #1099 待合入。|[记录](stage2/a03/README.md)|
+|12-30|CFG-D04|核对 BASE04 双路线存档，启动四卡诊断。|[记录](stage2/d04/README.md)|
 
 ## 八、维护规则
 

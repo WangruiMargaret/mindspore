@@ -106,3 +106,7 @@ Issue [#1228](https://github.com/mindspore-ai/mindspore/issues/1228)，PR [#1229
 MatMulExt 空输入分支只为需要梯度的操作数按形状和数据类型构造零张量。单侧求导时原输入数据可能已经释放，因此避免调用需要读取设备地址的 ZerosLike。未改动 FSDP、通信算法或非空矩阵乘法。
 
 增量编译并重新链接前端库。新增 9 个单卡用例，修复前 4 个失败，修复后 9 个通过。完整 test_backward.py 通过 49/49。Issue 示例的权重梯度从 None 变为 2 × 3 全零张量。
+
+### 夜间复验顺序
+
+原始专家计算配合 [#1229](https://github.com/mindspore-ai/mindspore/pull/1229) 增量编译制品优先等八卡。第 20 步检查 rank 3 第四微批两个权重梯度及归约顺序，再对齐至第 30 步。八卡不足期间开展 [D04 缩卡诊断](../d04/README.md)。排队不计为通过。

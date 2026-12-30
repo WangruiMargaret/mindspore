@@ -1,5 +1,7 @@
 # CFG-A03 · AdamW 关闭路由偏置的联合并行续训
 
+**12 月 30 日夜间复核**　首轮穿刺完成。组合修复下从 BASE01 第 5 步恢复，第 6～30 步 200 对卡步全部一致。新增 [#1115](https://github.com/mindspore-ai/mindspore/pull/1115)、[#1133](https://github.com/mindspore-ai/mindspore/pull/1133)、[#1140](https://github.com/mindspore-ai/mindspore/pull/1140)、[#1146](https://github.com/mindspore-ai/mindspore/pull/1146) 均已合入，复用的 [#1099](https://github.com/mindspore-ai/mindspore/pull/1099) 尚未合入。纯主线和独立性能尚未验证。下方门禁信息保留各轮当时状态。
+
 **目标**　对照 PTA 和 MSAdapter 各自的 BASE01，从第 5 步恢复到第 6 步。首步检查通过后，再分别从原存档恢复至第 30 步。B01、B02 尚待单项验证，本轮是提前诊断。
 
 |项目|条件|
