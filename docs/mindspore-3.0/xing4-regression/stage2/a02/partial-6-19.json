@@ -1,0 +1,76 @@
+{
+  "case": "129/adamw/joint",
+  "mode": "partial comparison only",
+  "steps": [
+    6,
+    19
+  ],
+  "rank_steps": 112,
+  "equal": [
+    "input and metrics",
+    "gradient",
+    "weight",
+    "optimizer bits",
+    "router count and bias digests"
+  ],
+  "router_records": 1120,
+  "first_missing_step": 20,
+  "stream_observations": [
+    {
+      "rank": 0,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 3
+    },
+    {
+      "rank": 1,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 31
+    },
+    {
+      "rank": 2,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 14
+    },
+    {
+      "rank": 3,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 14
+    },
+    {
+      "rank": 4,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 3
+    },
+    {
+      "rank": 5,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 31
+    },
+    {
+      "rank": 6,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 3
+    },
+    {
+      "rank": 7,
+      "samples": 3,
+      "unchanged": true,
+      "stream": 61,
+      "pending": 31
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "case": "129/adamw/joint",
+  "end": 6,
+  "rank_steps": 8,
+  "counts": {
+    "topology": 8,
+    "inputs": 32,
+    "layer_keys": 8,
+    "layers": 56,
+    "training/foundation_loss": 8,
+    "training/foundation_loss/mtp": 8,
+    "training/router_aux_loss": 8,
+    "training/grad_norm": 8,
+    "training/lr": 8,
+    "init": 1408,
+    "restored": 2816,
+    "gradient": 1408,
+    "bits": 8,
+    "weight": 1408,
+    "optimizer": 2816,
+    "router": 80
+  },
+  "mismatches": {},
+  "samples": [],
+  "matched_collected_fields": true
+}
