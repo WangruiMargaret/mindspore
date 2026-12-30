@@ -1,0 +1,45 @@
+{
+  "case": "129/adamw/joint",
+  "last_complete": [
+    19,
+    19,
+    19
+  ],
+  "exit_codes": [
+    124,
+    124,
+    1
+  ],
+  "step19_python_order_matches": true,
+  "step20_observed_reduce_scatter_calls": [
+    623,
+    623,
+    623,
+    621,
+    623,
+    623,
+    623,
+    623
+  ],
+  "rank3_omitted_1_based": [
+    597,
+    598
+  ],
+  "shapes": [
+    "([58720256])",
+    "([29360128])"
+  ],
+  "step20_dsa_indexer_calls": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    16
+  ],
+  "error": "EI0002 TASK_NOTIFY_WAIT local",
+  "ranks_with_error": 8,
+  "diagnostic_hccl_exec_timeout_s": 180
+}
